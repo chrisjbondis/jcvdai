@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JCVD Animation Lab 🧪</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600&family=Roboto+Mono:wght@400;600&display=swap');
+
+    :root {
+      --gold: #FFD700; --gold-dark: #B8860B; --red: #CC0000;
+      --black: #0a0a0a; --panel: #111; --border: #222; --white: #f0f0f0; --grey: #777;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--black); color: var(--white); font-family: 'Roboto Mono', monospace; display: flex; height: 100vh; overflow: hidden; }
+
+    /* ── LEFT: STAGE ── */
+    #stage {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; background: radial-gradient(ellipse at 50% 60%, #1a1400 0%, #0a0a0a 70%);
+      border-right: 1px solid var(--border);
+    }
+
+    #stage-title {
+      position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+      font-family: 'Bebas Neue', cursive; font-size: 28px; letter-spacing: 6px;
+      color: var(--gold); opacity: 0.4; white-space: nowrap;
+    }
+
+    /* ground line */
+    #ground {
+      position: absolute; bottom: 120px; left: 10%; right: 10%;
+      height: 1px; background: linear-gradient(90deg, transparent, #333, transparent);
+    }
+    #ground-shadow {
+      position: absolute; bottom: 116px; left: 50%; transform: translateX(-50%);
+      width: 90px; height: 14px;
+      background: radial-gradient(ellipse, rgba(255,215,0,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      transition: width 0.3s, opacity 0.3s;
+    }
+
+    /* FIGURE wrapper */
+    #fig-wrap {
+      position: absolute; bottom: 120px;
+      width: 160px; height: 260px;
+    }
+    #fig-wrap svg {
+      width: 100%; height: 100%;
+      filter: drop-shadow(0 0 16px rgba(255,215,0,0.55));
+      overflow: visible;
+    }
+
+    /* action word */
+    #action-word {
+      position: absolute; top: 60px; left: 50%; transform: translateX(-50%) scale(0);
+      font-family: 'Bebas Neue', cursive; font-size: 52px; letter-spacing: 4px;
+      color: var(--gold); text-shadow: 3px 3px 0 var(--red), 0 0 30px rgba(255,215,0,0.7);
+      white-space: nowrap; pointer-events: none; opacity: 0;
+    }
+    @keyframes word-pop {
+      0%   { transform: translateX(-50%) scale(0) rotate(-8deg); opacity: 1; }
+      40%  { transform: translateX(-50%) scale(1.1) rotate(2deg); opacity: 1; }
+      70%  { transform: translateX(-50%) scale(1) rotate(0); opacity: 1; }
+      100% { transform: translateX(-50%) scale(1.1); opacity: 0; }
+    }
+
+    /* speech bubble */
+    #bubble {
+      position: absolute; bottom: 410px; left: 50%; transform: translateX(-50%) scale(0);
+      background: #1a1200; border: 2px solid var(--gold); border-radius: 8px;
+      padding: 6px 14px; font-family: 'Oswald', sans-serif; font-size: 13px;
+      letter-spacing: 1px; color: var(--gold); white-space: nowrap; opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.175,0.885,0.32,1.275), opacity 0.2s;
+    }
+    #bubble::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--gold); }
+    #bubble.show { transform: translateX(-50%) scale(1); opacity: 1; }
+
+    /* ── KEYFRAME ANIMATIONS (your library) ── */
+
+    @keyframes idle-breathe {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    /* SPLITS */
+    @keyframes splits-leg-L {
+      0%   { transform: rotate(0deg); }
+      60%  { transform: rotate(-84deg); }
+      80%  { transform: rotate(-90deg); }
+      100% { transform: rotate(-90deg); }
+    }
+    @keyframes splits-leg-R {
+      0%   { transform: rotate(0deg); }
+      60%  { transform: rotate(84deg); }
+      80%  { transform: rotate(90deg); }
+      100% { transform: rotate(90deg); }
+    }
+    @keyframes splits-body-sink {
+      0%   { transform: translateY(0); }
+      60%  { transform: translateY(28px); }
+      100% { transform: translateY(40px); }
+    }
+
+    /* HIGH KICK */
+    @keyframes high-kick {
+      0%   { transform: rotate(0deg); }
+      35%  { transform: rotate(-125deg); }
+      65%  { transform: rotate(-135deg); }
+      85%  { transform: rotate(-128deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* ROUNDHOUSE SPIN */
+    @keyframes roundhouse-spin {
+      0%   { transform: rotate(0deg) scale(1); }
+      30%  { transform: rotate(120deg) scale(1.07); }
+      65%  { transform: rotate(250deg) scale(1.05); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    /* JUMP KICK */
+    @keyframes jump-up {
+      0%   { transform: translateY(0) scale(1); }
+      30%  { transform: translateY(-55px) scale(1.05); }
+      60%  { transform: translateY(-50px); }
+      85%  { transform: translateY(5px) scale(0.98); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes jump-kick-leg {
+      0%   { transform: rotate(0deg); }
+      35%  { transform: rotate(-105deg); }
+      65%  { transform: rotate(-110deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* DOUBLE FLEX */
+    @keyframes flex-L {
+      0%   { transform: rotate(0deg) scaleX(1); }
+      50%  { transform: rotate(-88deg) scaleX(1.15); }
+      100% { transform: rotate(-82deg) scaleX(1.12); }
+    }
+    @keyframes flex-R {
+      0%   { transform: rotate(0deg) scaleX(1); }
+      50%  { transform: rotate(88deg) scaleX(1.15); }
+      100% { transform: rotate(82deg) scaleX(1.12); }
+    }
+
+    /* PUNCH RIGHT */
+    @keyframes punch-R {
+      0%   { transform: rotate(0deg) scaleX(1); }
+      25%  { transform: rotate(38deg) scaleX(1.5); }
+      55%  { transform: rotate(28deg) scaleX(1.4); }
+      100% { transform: rotate(0deg) scaleX(1); }
+    }
+
+    /* DOUBLE PUNCH */
+    @keyframes dpunch-L {
+      0%   { transform: rotate(0deg) scaleX(1); }
+      30%  { transform: rotate(-42deg) scaleX(1.5); }
+      100% { transform: rotate(-32deg) scaleX(1.35); }
+    }
+    @keyframes dpunch-R {
+      0%   { transform: rotate(0deg) scaleX(1); }
+      30%  { transform: rotate(42deg) scaleX(1.5); }
+      100% { transform: rotate(32deg) scaleX(1.35); }
+    }
+
+    /* CRANE POSE */
+    @keyframes crane-leg {
+      0%   { transform: rotate(0deg); }
+      40%  { transform: rotate(-95deg); }
+      100% { transform: rotate(-92deg); }
+    }
+    @keyframes crane-arm-L {
+      0%   { transform: rotate(0deg); }
+      40%  { transform: rotate(-48deg); }
+      100% { transform: rotate(-44deg); }
+    }
+    @keyframes crane-arm-R {
+      0%   { transform: rotate(0deg); }
+      40%  { transform: rotate(48deg); }
+      100% { transform: rotate(44deg); }
+    }
+
+    /* VICTORY WIGGLE */
+    @keyframes victory {
+      0%   { transform: rotate(0deg) translateY(0); }
+      15%  { transform: rotate(-6deg) translateY(-9px); }
+      30%  { transform: rotate(6deg) translateY(-11px); }
+      45%  { transform: rotate(-4deg) translateY(-7px); }
+      60%  { transform: rotate(4deg) translateY(-9px); }
+      80%  { transform: rotate(-2deg) translateY(-3px); }
+      100% { transform: rotate(0deg) translateY(0); }
+    }
+
+    /* MOONWALK */
+    @keyframes moonwalk {
+      0%   { transform: translateX(0) scaleX(1); }
+      20%  { transform: translateX(22px) scaleX(1); }
+      45%  { transform: translateX(32px) scaleX(-1); }
+      70%  { transform: translateX(5px) scaleX(-1); }
+      90%  { transform: translateX(-12px) scaleX(1); }
+      100% { transform: translateX(0) scaleX(1); }
+    }
+
+    /* WOBBLE */
+    @keyframes wobble {
+      0%   { transform: rotate(0deg); }
+      12%  { transform: rotate(-14deg) translateX(-9px); }
+      28%  { transform: rotate(11deg) translateX(7px); }
+      44%  { transform: rotate(-8deg) translateX(-5px); }
+      60%  { transform: rotate(6deg) translateX(4px); }
+      76%  { transform: rotate(-3deg) translateX(-2px); }
+      90%  { transform: rotate(2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* SIDE KICK */
+    @keyframes side-kick {
+      0%   { transform: rotate(0deg); }
+      35%  { transform: rotate(98deg); }
+      65%  { transform: rotate(102deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* BACK KICK */
+    @keyframes back-kick {
+      0%   { transform: rotate(0deg); }
+      40%  { transform: rotate(72deg); }
+      70%  { transform: rotate(78deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* FINGER WAG */
+    @keyframes finger-wag {
+      0%,100% { transform: rotate(0deg); }
+      15%  { transform: rotate(-25deg); }
+      35%  { transform: rotate(22deg); }
+      55%  { transform: rotate(-18deg); }
+      75%  { transform: rotate(15deg); }
+      90%  { transform: rotate(-8deg); }
+    }
+
+    /* VERTICAL SPLIT (one leg sky high) */
+    @keyframes vert-split {
+      0%   { transform: rotate(0deg); }
+      45%  { transform: rotate(-155deg); }
+      75%  { transform: rotate(-162deg); }
+      100% { transform: rotate(-160deg); }
+    }
+
+    /* ── TREE ── */
+    #tree-wrap {
+      position: absolute;
+      bottom: 120px;
+      /*
+        Geometry (fill-box + 50% 0% on leg-R):
+          pivot = 17.6px right of stage centre, 258.7px from stage bottom
+          body lean adds: translateX(16px) translateY(10px) → pivot at (33.6px, 248.7px)
+          kick at 65°: foot x = 33.6 + 75.2*sin(65°) = 101.7px right of centre
+                        foot y = 248.7 - 75.2*(1-cos(65°)) = 205.3px from stage bottom
+          tree height 240px, trunk top = 120+240 - 95*(240/160) = 217.5px → foot is IN trunk ✓
+          trunk left edge in SVG = x26 out of viewBox 70, at display width 85px = 31.6px from tree left
+          tree left = 101.7 - 31.6 = 70px right of stage centre
+      */
+      /* Tree on LEFT — leg-L kicks LEFT toward it */
+      left: calc(50% - 155px);
+      transform-origin: bottom center;
+      width: 85px;
+      height: 240px;
+    }
+    #tree-wrap svg { width: 100%; overflow: visible; }
+
+    /* Fix SVG transform-origin so each element pivots from its OWN bounding box */
+    #fig-full, #fig-body, #fig-legs {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+    }
+    #leg-L, #leg-R {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;   /* top-centre = hip joint */
+    }
+    #arm-L, #arm-R {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;   /* top-centre = shoulder */
+    }
+
+    @keyframes tree-shake {
+      0%,100% { transform: rotate(0deg); }
+      8%   { transform: rotate(-4deg) translateX(-3px); }
+      18%  { transform: rotate(16deg) translateX(6px); }
+      30%  { transform: rotate(-13deg) translateX(-5px); }
+      42%  { transform: rotate(10deg) translateX(4px); }
+      54%  { transform: rotate(-7deg) translateX(-3px); }
+      66%  { transform: rotate(5deg) translateX(2px); }
+      78%  { transform: rotate(-3deg) translateX(-1px); }
+      90%  { transform: rotate(2deg); }
+    }
+    @keyframes tree-lean-back {
+      0%   { transform: rotate(0deg); }
+      35%  { transform: rotate(18deg); }
+      55%  { transform: rotate(14deg); }
+      80%  { transform: rotate(6deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* The kick — right leg swings to the RIGHT toward the tree */
+    @keyframes tree-kick-leg {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(75deg); }
+      45%  { transform: rotate(88deg); }
+      65%  { transform: rotate(82deg); }
+      85%  { transform: rotate(30deg); }
+      100% { transform: rotate(0deg); }
+    }
+    /* Whole figure leans into the kick */
+    @keyframes tree-kick-lean {
+      0%,100% { transform: translateX(0) rotate(0deg); }
+      30%  { transform: translateX(10px) rotate(7deg); }
+      50%  { transform: translateX(12px) rotate(8deg); }
+      75%  { transform: translateX(5px) rotate(3deg); }
+    }
+    /* Wind-up: figure steps back slightly first */
+    @keyframes tree-kick-windup {
+      0%   { transform: translateX(0); }
+      15%  { transform: translateX(-8px); }
+      35%  { transform: translateX(12px) rotate(7deg); }
+      55%  { transform: translateX(14px) rotate(8deg); }
+      75%  { transform: translateX(5px) rotate(3deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+
+    /* Falling leaves */
+    .leaf {
+      position: absolute;
+      font-size: 14px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 30;
+    }
+    @keyframes leaf-fall {
+      0%   { opacity: 1; transform: translate(0,0) rotate(0deg) scale(1); }
+      30%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--lx), var(--ly)) rotate(var(--lr)) scale(0.5); }
+    }
+    /* Bark/debris chips */
+    .chip {
+      position: absolute;
+      width: 5px; height: 3px;
+      background: #5c3a1e;
+      border-radius: 1px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 30;
+    }
+    @keyframes chip-fly {
+      0%   { opacity: 1; transform: translate(0,0) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--cx), var(--cy)) rotate(var(--cr)); }
+    }
+
+    /* ── MULTI-KICK TREE SEQUENCE ── */
+
+    /* ── 5-KICK SEQUENCE — all baked into one animation each ──
+       Tree is LEFT, leg-L kicks LEFT (negative = counter-clockwise = foot goes left)
+       Each kick occupies 20% of total 5s (1s per kick).
+       Impact at ~10% into each kick window.
+    */
+    @keyframes kick-5x-leg {
+      /* K1: 0–20% — positive = clockwise = foot swings RIGHT toward tree */
+      0%    { transform: rotate(0deg); }
+      4%    { transform: rotate(-8deg); }     /* cock back left */
+      10%   { transform: rotate(65deg); }     /* KICK right → into tree */
+      13%   { transform: rotate(62deg); }     /* held at impact */
+      18%   { transform: rotate(0deg); }
+      /* K2: 20–40% */
+      20%   { transform: rotate(0deg); }
+      24%   { transform: rotate(-8deg); }
+      30%   { transform: rotate(65deg); }
+      33%   { transform: rotate(62deg); }
+      38%   { transform: rotate(0deg); }
+      /* K3: 40–60% */
+      40%   { transform: rotate(0deg); }
+      44%   { transform: rotate(-8deg); }
+      50%   { transform: rotate(65deg); }
+      53%   { transform: rotate(62deg); }
+      58%   { transform: rotate(0deg); }
+      /* K4: 60–80% */
+      60%   { transform: rotate(0deg); }
+      64%   { transform: rotate(-8deg); }
+      70%   { transform: rotate(65deg); }
+      73%   { transform: rotate(62deg); }
+      78%   { transform: rotate(0deg); }
+      /* K5 FINAL: 80–100% — bigger load, harder kick */
+      80%   { transform: rotate(0deg); }
+      84%   { transform: rotate(-12deg); }
+      91%   { transform: rotate(70deg); }
+      94%   { transform: rotate(68deg); }
+      100%  { transform: rotate(0deg); }
+    }
+
+    /* Body lunges LEFT + crouches slightly into each kick */
+    @keyframes kick-5x-lean {
+      0%    { transform: translate(0,0) rotate(0deg); }
+      /* K1 */
+      3%    { transform: translate(5px,-3px) rotate(3deg); }    /* load right */
+      10%   { transform: translate(-15px,9px) rotate(-7deg); }  /* lunge left into tree */
+      18%   { transform: translate(-2px,1px) rotate(-1deg); }
+      20%   { transform: translate(0,0) rotate(0deg); }
+      /* K2 */
+      23%   { transform: translate(5px,-3px) rotate(3deg); }
+      30%   { transform: translate(-15px,9px) rotate(-7deg); }
+      38%   { transform: translate(-2px,1px) rotate(-1deg); }
+      40%   { transform: translate(0,0) rotate(0deg); }
+      /* K3 */
+      43%   { transform: translate(5px,-3px) rotate(3deg); }
+      50%   { transform: translate(-15px,9px) rotate(-7deg); }
+      58%   { transform: translate(-2px,1px) rotate(-1deg); }
+      60%   { transform: translate(0,0) rotate(0deg); }
+      /* K4 */
+      63%   { transform: translate(5px,-3px) rotate(3deg); }
+      70%   { transform: translate(-15px,9px) rotate(-7deg); }
+      78%   { transform: translate(-2px,1px) rotate(-1deg); }
+      80%   { transform: translate(0,0) rotate(0deg); }
+      /* K5 — biggest lunge */
+      83%   { transform: translate(8px,-4px) rotate(5deg); }
+      91%   { transform: translate(-18px,11px) rotate(-9deg); }
+      100%  { transform: translate(0,0) rotate(0deg); }
+    }
+
+    /* Tree progressively leans LEFT (negative) then falls left on K5 */
+    @keyframes kick-5x-tree {
+      0%,9%  { transform: rotate(0deg); }
+      /* K1 hit → 8° lean LEFT (kicked from right by leg-L) */
+      12%    { transform: rotate(-14deg); }
+      17%    { transform: rotate(-4deg); }
+      20%,29% { transform: rotate(-8deg); }
+      /* K2 hit → 18° lean left */
+      32%    { transform: rotate(-26deg); }
+      37%    { transform: rotate(-13deg); }
+      40%,49% { transform: rotate(-18deg); }
+      /* K3 hit → 32° lean left */
+      52%    { transform: rotate(-42deg); }
+      57%    { transform: rotate(-28deg); }
+      60%,69% { transform: rotate(-32deg); }
+      /* K4 hit → 50° lean left */
+      72%    { transform: rotate(-58deg); }
+      77%    { transform: rotate(-44deg); }
+      80%,89% { transform: rotate(-50deg); }
+      /* K5 FINAL hit → FALL LEFT */
+      92%    { transform: rotate(-44deg); }   /* brief wobble back */
+      100%   { transform: rotate(-96deg) translateX(-32px) translateY(12px); }
+    }
+    /* Tree progressively leans more — set via JS transform directly */
+    @keyframes tree-hit-shake {
+      0%,100% { transform: var(--tree-lean, rotate(0deg)); }
+      12%  { transform: rotate(calc(var(--lean-deg, 0deg) + 12deg)); }
+      28%  { transform: rotate(calc(var(--lean-deg, 0deg) - 5deg)); }
+      44%  { transform: rotate(calc(var(--lean-deg, 0deg) + 8deg)); }
+      60%  { transform: rotate(calc(var(--lean-deg, 0deg) - 3deg)); }
+      76%  { transform: rotate(calc(var(--lean-deg, 0deg) + 2deg)); }
+      90%  { transform: rotate(var(--lean-deg, 0deg)); }
+    }
+    /* FINAL FALL — tree crashes to the ground */
+    @keyframes tree-fall {
+      0%   { transform: rotate(50deg); }
+      12%  { transform: rotate(44deg); }           /* brief wobble before going */
+      100% { transform: rotate(96deg) translateX(32px) translateY(12px); }
+    }
+    /* Dust cloud when tree hits ground */
+    @keyframes dust-puff {
+      0%   { transform: scale(0); opacity: 0.9; }
+      40%  { transform: scale(1.6); opacity: 0.7; }
+      100% { transform: scale(3) translateY(-20px); opacity: 0; }
+    }
+
+    /* ── DUAL-LEG AERIAL KICK INTO SPLITS ── */
+
+    /* Figure: jump → airborne straddle → land → splits sink */
+    @keyframes jks2-figure {
+      0%   { transform: translateY(0) scaleX(1); }
+      18%  { transform: translateY(-78px) scaleX(1.06); } /* airborne, legs spreading */
+      48%  { transform: translateY(-74px) scaleX(1.08); } /* peak, fully spread */
+      68%  { transform: translateY(-12px) scaleX(1); }    /* descending */
+      76%  { transform: translateY(5px) scaleX(0.96); }   /* land impact */
+      83%  { transform: translateY(0); }
+      100% { transform: translateY(44px); }               /* sink into splits */
+    }
+    /* Right leg: kicks RIGHT in air, lands, spreads right for splits */
+    @keyframes jks2-leg-R {
+      0%   { transform: rotate(0deg); }
+      15%  { transform: rotate(20deg); }   /* lift off */
+      38%  { transform: rotate(100deg); }  /* full extension RIGHT */
+      52%  { transform: rotate(98deg); }   /* held wide */
+      70%  { transform: rotate(15deg); }   /* drawing in to land */
+      78%  { transform: rotate(0deg); }    /* touchdown */
+      100% { transform: rotate(90deg); }   /* splits open */
+    }
+    /* Left leg: kicks LEFT in air, lands, spreads left for splits */
+    @keyframes jks2-leg-L {
+      0%   { transform: rotate(0deg); }
+      15%  { transform: rotate(-20deg); }
+      38%  { transform: rotate(-100deg); } /* full extension LEFT */
+      52%  { transform: rotate(-98deg); }
+      70%  { transform: rotate(-15deg); }
+      78%  { transform: rotate(0deg); }
+      100% { transform: rotate(-90deg); }  /* splits open */
+    }
+    /* Arms sweep up and out for balance, flex in splits pose */
+    @keyframes jks2-arm-L {
+      0%   { transform: rotate(0deg); }
+      20%  { transform: rotate(-55deg); }  /* reach up/back for jump */
+      55%  { transform: rotate(-65deg); }
+      78%  { transform: rotate(0deg); }    /* land */
+      100% { transform: rotate(-84deg); }  /* double flex */
+    }
+    @keyframes jks2-arm-R {
+      0%   { transform: rotate(0deg); }
+      20%  { transform: rotate(55deg); }
+      55%  { transform: rotate(65deg); }
+      78%  { transform: rotate(0deg); }
+      100% { transform: rotate(84deg); }
+    }
+
+    /* ── JUMP KICK SPLITS (combo move) ── */
+
+    /* Full figure: jump up → land → sink into splits */
+    @keyframes jks-figure {
+      0%   { transform: translateY(0); }
+      18%  { transform: translateY(-70px) scaleX(1.04); }  /* airborne */
+      48%  { transform: translateY(-68px); }                /* peak / kick held */
+      68%  { transform: translateY(-10px); }                /* descending */
+      76%  { transform: translateY(4px) scaleX(0.97); }    /* land impact */
+      82%  { transform: translateY(0); }                    /* settle */
+      100% { transform: translateY(42px); }                 /* sink into splits */
+    }
+    /* Right leg: kick while airborne, then spread right for splits */
+    @keyframes jks-leg-R {
+      0%   { transform: rotate(0deg); }
+      15%  { transform: rotate(-30deg); }   /* pre-kick cock up */
+      35%  { transform: rotate(-120deg); }  /* KICK extended hard */
+      52%  { transform: rotate(-115deg); }  /* held at extension */
+      70%  { transform: rotate(-15deg); }   /* pulling down to land */
+      78%  { transform: rotate(0deg); }     /* lands */
+      100% { transform: rotate(90deg); }    /* spreads right for splits */
+    }
+    /* Left leg: stays planted for landing, then spreads left for splits */
+    @keyframes jks-leg-L {
+      0%,78% { transform: rotate(0deg); }
+      100%   { transform: rotate(-90deg); }
+    }
+    /* Arms: reach up during jump, flex during splits landing */
+    @keyframes jks-arm-L {
+      0%   { transform: rotate(0deg); }
+      20%  { transform: rotate(-40deg); }   /* arms up for balance */
+      65%  { transform: rotate(-20deg); }
+      78%  { transform: rotate(0deg); }     /* land */
+      100% { transform: rotate(-82deg); }   /* flex into splits pose */
+    }
+    @keyframes jks-arm-R {
+      0%   { transform: rotate(0deg); }
+      20%  { transform: rotate(40deg); }
+      65%  { transform: rotate(20deg); }
+      78%  { transform: rotate(0deg); }
+      100% { transform: rotate(82deg); }
+    }
+
+    /* ── RIGHT: CONTROL PANEL ── */
+    #panel {
+      width: 360px; display: flex; flex-direction: column;
+      background: var(--panel); overflow-y: auto;
+    }
+
+    .panel-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Bebas Neue', cursive; font-size: 20px; letter-spacing: 4px; color: var(--gold);
+    }
+    .panel-header span { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 2px; color: #444; display: block; margin-top: 2px; text-transform: uppercase; }
+
+    .move-list { flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+
+    .move-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; background: #181818; border: 1px solid #2a2a2a;
+      border-radius: 4px; cursor: pointer; transition: all 0.15s; text-align: left;
+      width: 100%;
+    }
+    .move-btn:hover  { background: #1e1e1e; border-color: #3a3a3a; }
+    .move-btn.active { background: #1a1200; border-color: var(--gold); }
+
+    .move-icon  { font-size: 20px; width: 28px; text-align: center; flex-shrink: 0; }
+    .move-info  { flex: 1; }
+    .move-name  { font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 1px; color: var(--white); text-transform: uppercase; }
+    .move-word  { font-size: 10px; color: #555; margin-top: 2px; font-style: italic; }
+
+    .move-status { font-size: 9px; padding: 2px 7px; border-radius: 2px; font-family: 'Oswald', sans-serif; letter-spacing: 1px; text-transform: uppercase; flex-shrink: 0; }
+    .status-ok   { background: rgba(0,180,0,0.15); color: #0b0; border: 1px solid #0b0; }
+    .status-wip  { background: rgba(255,200,0,0.1); color: var(--gold); border: 1px solid var(--gold-dark); }
+    .status-new  { background: rgba(204,0,0,0.12); color: var(--red); border: 1px solid var(--red); }
+
+    .divider { height: 1px; background: var(--border); margin: 6px 2px; }
+
+    /* Controls */
+    .controls {
+      padding: 14px 16px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .ctrl-row { display: flex; gap: 8px; }
+    .ctrl-btn {
+      flex: 1; padding: 8px; background: #1a1a1a; border: 1px solid var(--border);
+      color: var(--grey); font-family: 'Oswald', sans-serif; font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border-radius: 2px;
+      transition: all 0.15s;
+    }
+    .ctrl-btn:hover { border-color: #555; color: var(--white); }
+    .ctrl-btn.danger { border-color: #330000; color: #660000; }
+    .ctrl-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+    /* Speed slider */
+    .slider-row { display: flex; align-items: center; gap: 10px; }
+    .slider-label { font-size: 10px; color: #444; letter-spacing: 1px; white-space: nowrap; width: 80px; }
+    input[type=range] { flex: 1; accent-color: var(--gold); }
+    .slider-val { font-size: 11px; color: var(--gold); width: 35px; text-align: right; }
+
+    /* Log */
+    #log {
+      padding: 10px 14px; background: #0d0d0d; border-top: 1px solid var(--border);
+      font-size: 10px; color: #444; font-family: 'Roboto Mono', monospace;
+      max-height: 80px; overflow-y: auto; min-height: 44px;
+    }
+    #log .entry { margin-bottom: 2px; }
+    #log .entry.ok   { color: #0b0; }
+    #log .entry.fire { color: var(--gold); }
+    #log .entry.info { color: #555; }
+  </style>
+</head>
+<body>
+
+<!-- STAGE -->
+<div id="stage">
+  <div id="stage-title">JCVD ANIMATION LAB</div>
+  <div id="action-word"></div>
+  <div id="bubble"></div>
+
+  <div id="fig-wrap">
+    <svg viewBox="0 0 100 210" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+      <defs>
+        <linearGradient id="bodyG" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#FFD700"/>
+          <stop offset="100%" style="stop-color:#B8860B"/>
+        </linearGradient>
+        <linearGradient id="skinG" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#f4c17a"/>
+          <stop offset="100%" style="stop-color:#d4956a"/>
+        </linearGradient>
+        <linearGradient id="shortG" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#990000"/>
+          <stop offset="50%" style="stop-color:#CC0000"/>
+          <stop offset="100%" style="stop-color:#990000"/>
+        </linearGradient>
+      </defs>
+
+      <g id="fig-full">
+        <!-- HEAD -->
+        <ellipse cx="50" cy="22" rx="13" ry="15" fill="url(#skinG)" stroke="#c8833e" stroke-width="0.5"/>
+        <path d="M37 14 Q40 6 50 8 Q60 6 63 14 Q58 10 50 11 Q42 10 37 14Z" fill="#3a2510"/>
+        <ellipse cx="45" cy="21" rx="2.5" ry="2" fill="#222"/>
+        <ellipse cx="55" cy="21" rx="2.5" ry="2" fill="#222"/>
+        <ellipse cx="45.6" cy="20.5" rx="0.8" ry="0.8" fill="#fff"/>
+        <ellipse cx="55.6" cy="20.5" rx="0.8" ry="0.8" fill="#fff"/>
+        <ellipse cx="50" cy="25" rx="1.5" ry="2" fill="#c8833e" opacity="0.5"/>
+        <path d="M46 29.5 Q50 33 54 29.5" stroke="#c8833e" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="37.5" cy="22" rx="2.5" ry="3.5" fill="url(#skinG)" stroke="#c8833e" stroke-width="0.4"/>
+        <ellipse cx="62.5" cy="22" rx="2.5" ry="3.5" fill="url(#skinG)" stroke="#c8833e" stroke-width="0.4"/>
+        <!-- NECK -->
+        <rect x="45" y="35" width="10" height="11" rx="3" fill="url(#skinG)"/>
+
+        <g id="fig-body">
+          <!-- TORSO -->
+          <rect x="34" y="44" width="32" height="38" rx="6" fill="url(#bodyG)"/>
+          <line x1="50" y1="46" x2="50" y2="81" stroke="#b8860b" stroke-width="1.2" opacity="0.45"/>
+          <path d="M35 55 Q50 60 65 55" stroke="#b8860b" stroke-width="0.8" fill="none" opacity="0.35"/>
+          <rect x="43" y="63" width="6" height="5" rx="1.5" fill="rgba(0,0,0,0.18)"/>
+          <rect x="51" y="63" width="6" height="5" rx="1.5" fill="rgba(0,0,0,0.18)"/>
+          <rect x="43" y="70" width="6" height="5" rx="1.5" fill="rgba(0,0,0,0.18)"/>
+          <rect x="51" y="70" width="6" height="5" rx="1.5" fill="rgba(0,0,0,0.18)"/>
+          <!-- SHORTS -->
+          <rect x="32" y="78" width="36" height="22" rx="4" fill="url(#shortG)"/>
+          <line x1="50" y1="79" x2="50" y2="100" stroke="#770000" stroke-width="1.5"/>
+          <rect x="32" y="78" width="36" height="4" rx="1" fill="#FFD700" opacity="0.8"/>
+
+          <!-- LEFT ARM — pivot handled by CSS transform-box:fill-box -->
+          <g id="arm-L">
+            <rect x="24" y="44" width="11" height="30" rx="5.5" fill="url(#skinG)"/>
+            <rect x="21" y="71" width="13" height="10" rx="4" fill="#CC0000"/>
+            <rect x="22" y="72" width="11" height="4" rx="2" fill="#aa0000"/>
+          </g>
+          <!-- RIGHT ARM -->
+          <g id="arm-R">
+            <rect x="65" y="44" width="11" height="30" rx="5.5" fill="url(#skinG)"/>
+            <rect x="66" y="71" width="13" height="10" rx="4" fill="#CC0000"/>
+            <rect x="67" y="72" width="11" height="4" rx="2" fill="#aa0000"/>
+          </g>
+
+          <!-- LEGS — pivot at 50% 0% (top-centre = hip) via CSS -->
+          <g id="fig-legs">
+            <g id="leg-L">
+              <rect x="34" y="98" width="16" height="38" rx="7" fill="url(#skinG)"/>
+              <rect x="30" y="130" width="20" height="14" rx="4" fill="#1a1a1a"/>
+              <rect x="28" y="138" width="22" height="7" rx="3" fill="#111"/>
+              <rect x="31" y="131" width="8" height="3" rx="1" fill="#333" opacity="0.6"/>
+            </g>
+            <g id="leg-R">
+              <rect x="50" y="98" width="16" height="38" rx="7" fill="url(#skinG)"/>
+              <rect x="50" y="130" width="20" height="14" rx="4" fill="#1a1a1a"/>
+              <rect x="50" y="138" width="22" height="7" rx="3" fill="#111"/>
+              <rect x="61" y="131" width="8" height="3" rx="1" fill="#333" opacity="0.6"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- TREE -->
+  <div id="tree-wrap">
+    <svg viewBox="0 0 70 160" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+      <!-- Roots -->
+      <path d="M28 155 Q20 158 15 155" stroke="#4a2e10" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M42 155 Q50 158 55 155" stroke="#4a2e10" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Trunk -->
+      <rect x="26" y="95" width="18" height="60" rx="5" fill="#5c3a1e"/>
+      <rect x="29" y="95" width="5" height="60" rx="2" fill="#7a4f2a" opacity="0.45"/>
+      <!-- Bark knot -->
+      <ellipse cx="35" cy="120" rx="4" ry="3" fill="#4a2e10" opacity="0.6"/>
+      <ellipse cx="35" cy="120" rx="2" ry="1.5" fill="#3a2010" opacity="0.5"/>
+      <!-- Branch left -->
+      <path d="M30 105 Q18 98 12 88" stroke="#5c3a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Branch right -->
+      <path d="M40 108 Q52 100 58 92" stroke="#5c3a1e" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- Foliage — bottom layer (darkest) -->
+      <ellipse cx="35" cy="82" rx="32" ry="24" fill="#1e5c1e" opacity="0.9"/>
+      <!-- Foliage mid -->
+      <ellipse cx="35" cy="66" rx="26" ry="21" fill="#2d7a2d"/>
+      <!-- Foliage upper -->
+      <ellipse cx="35" cy="50" rx="20" ry="18" fill="#3a923a"/>
+      <!-- Foliage top -->
+      <ellipse cx="35" cy="36" rx="14" ry="14" fill="#4aaa4a"/>
+      <!-- Foliage peak -->
+      <ellipse cx="35" cy="24" rx="9" ry="10" fill="#5cbd5c"/>
+      <!-- Leaf highlights -->
+      <ellipse cx="22" cy="60" rx="6" ry="5" fill="#4aaa4a" opacity="0.6"/>
+      <ellipse cx="48" cy="55" rx="5" ry="5" fill="#4aaa4a" opacity="0.5"/>
+      <ellipse cx="35" cy="44" rx="4" ry="4" fill="#6dcc6d" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <div id="ground"></div>
+  <div id="ground-shadow"></div>
+</div>
+
+<!-- CONTROL PANEL -->
+<div id="panel">
+  <div class="panel-header">
+    ANIMATION LAB
+    <span>Click a move — tweak — mark as ✅ DONE</span>
+  </div>
+
+  <div class="move-list" id="move-list">
+    <!-- Populated by JS -->
+  </div>
+
+  <div class="controls">
+    <div class="slider-row">
+      <div class="slider-label">Speed</div>
+      <input type="range" id="speed" min="30" max="200" value="100" oninput="updateSpeed(this.value)">
+      <div class="slider-val" id="speed-val">1.0×</div>
+    </div>
+    <div class="ctrl-row">
+      <button class="ctrl-btn" onclick="playRandom()">🎲 Random</button>
+      <button class="ctrl-btn" onclick="playAll()">▶ Play All</button>
+      <button class="ctrl-btn" onclick="resetFig()">⟳ Reset</button>
+    </div>
+    <div class="ctrl-row">
+      <button class="ctrl-btn" onclick="copyReadyMoves()">📋 Copy ✅ Moves</button>
+      <button class="ctrl-btn danger" onclick="clearLog()">✕ Clear Log</button>
+    </div>
+  </div>
+
+  <div id="log">
+    <div class="entry info">// JCVD Animation Lab — click a move to test it</div>
+    <div class="entry info">// Mark moves ✅ when they look good</div>
+    <div class="entry info">// Use "Copy ✅ Moves" to get the final CSS + JS</div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// MOVE LIBRARY
+// Edit this list to add / tweak moves
+// ============================================================
+const MOVES = [
+  {
+    id: 'splits',
+    name: 'Classic Splits',
+    icon: '🤸',
+    word: "C'EST MAGNIFIQUE!",
+    bubble: '🤸 THE SPLITS!!',
+    status: 'ok',   // 'ok' | 'wip' | 'new'
+    duration: 1.1,
+    holdMs: 2500,
+    animate(spd) {
+      const e = `${1.1/spd}s cubic-bezier(0.25,0.46,0.45,0.94) forwards`;
+      sa('leg-L', `splits-leg-L ${e}`, '42px 98px');
+      sa('leg-R', `splits-leg-R ${e}`, '58px 98px');
+      sa('fig-full', `splits-body-sink ${e}`, '50px 110px');
+    }
+  },
+  {
+    id: 'high-kick',
+    name: 'High Kick',
+    icon: '🦵',
+    word: 'HYAAH!',
+    bubble: '🦵 HIGH KICK!',
+    status: 'ok',
+    duration: 0.7,
+    animate(spd) {
+      sa('leg-R', `high-kick ${0.7/spd}s ease-out forwards`, '57px 98px');
+    }
+  },
+  {
+    id: 'roundhouse',
+    name: 'Roundhouse Spin',
+    icon: '🌀',
+    word: 'SACRÉ BLEU!',
+    bubble: '🌀 ROUNDHOUSE!',
+    status: 'ok',
+    duration: 0.9,
+    animate(spd) {
+      sa('fig-full', `roundhouse-spin ${0.9/spd}s ease-in-out forwards`, '50px 110px');
+    }
+  },
+  {
+    id: 'jump-kick',
+    name: 'Jump Kick',
+    icon: '🦘',
+    word: 'MERDE!',
+    bubble: '🦘 JUMP KICK!',
+    status: 'ok',
+    duration: 1.0,
+    animate(spd) {
+      const t = 1.0/spd;
+      sa('fig-full', `jump-up ${t}s ease-in-out forwards`, '50px 110px');
+      sa('leg-R', `jump-kick-leg ${t}s ease-in-out forwards`, '57px 98px');
+    }
+  },
+  {
+    id: 'double-flex',
+    name: 'Double Flex',
+    icon: '💪',
+    word: 'MUSCLES!',
+    bubble: '💪 FEEL THE POWER!',
+    status: 'ok',
+    duration: 0.6,
+    animate(spd) {
+      sa('arm-L', `flex-L ${0.6/spd}s ease-out forwards`, '37px 47px');
+      sa('arm-R', `flex-R ${0.6/spd}s ease-out forwards`, '63px 47px');
+    }
+  },
+  {
+    id: 'punch',
+    name: 'Punch',
+    icon: '💥',
+    word: 'BOOM!',
+    bubble: '💥 DIRECT HIT!',
+    status: 'ok',
+    duration: 0.5,
+    animate(spd) {
+      sa('arm-R', `punch-R ${0.5/spd}s ease-out forwards`, '63px 47px');
+    }
+  },
+  {
+    id: 'double-punch',
+    name: 'Double Punch',
+    icon: '👊',
+    word: 'DOUBLE BOOM!',
+    bubble: '👊 DOUBLE TROUBLE!',
+    status: 'ok',
+    duration: 0.5,
+    animate(spd) {
+      sa('arm-L', `dpunch-L ${0.5/spd}s ease-out forwards`, '37px 47px');
+      sa('arm-R', `dpunch-R ${0.5/spd}s ease-out forwards`, '63px 47px');
+    }
+  },
+  {
+    id: 'crane',
+    name: 'Crane Pose',
+    icon: '🦅',
+    word: 'AWARENESS!',
+    bubble: '🦅 THE CRANE!',
+    status: 'ok',
+    duration: 0.7,
+    animate(spd) {
+      sa('leg-L', `crane-leg ${0.7/spd}s ease-out forwards`, '43px 98px');
+      sa('arm-L', `crane-arm-L ${0.5/spd}s ease-out forwards`, '37px 47px');
+      sa('arm-R', `crane-arm-R ${0.5/spd}s ease-out forwards`, '63px 47px');
+    }
+  },
+  {
+    id: 'victory',
+    name: 'Victory Dance',
+    icon: '🏆',
+    word: 'BELGIQUE!',
+    bubble: '🎉 VICTORY DANCE!',
+    status: 'ok',
+    duration: 1.0,
+    animate(spd) {
+      sa('fig-full', `victory ${1.0/spd}s ease-in-out forwards`, '50px 110px');
+      sa('arm-L', `flex-L ${0.5/spd}s ease-out forwards`, '37px 47px');
+      sa('arm-R', `flex-R ${0.5/spd}s ease-out forwards`, '63px 47px');
+    }
+  },
+  {
+    id: 'moonwalk',
+    name: 'Moonwalk',
+    icon: '🕺',
+    word: 'MOON SPLITS!',
+    bubble: '🕺 MOONWALK!',
+    status: 'ok',
+    duration: 1.2,
+    animate(spd) {
+      sa('fig-full', `moonwalk ${1.2/spd}s ease-in-out forwards`, '50px 110px');
+    }
+  },
+  {
+    id: 'wobble',
+    name: 'Waffle Wobble',
+    icon: '😅',
+    word: 'TOO MANY WAFFLES',
+    bubble: '😅 TOO MANY WAFFLES',
+    status: 'ok',
+    duration: 1.0,
+    animate(spd) {
+      sa('fig-full', `wobble ${1.0/spd}s ease-in-out forwards`, '50px 110px');
+    }
+  },
+  {
+    id: 'side-kick',
+    name: 'Side Kick',
+    icon: '💢',
+    word: 'SIDE KICK!',
+    bubble: '💢 FROM THE SIDE!',
+    status: 'ok',
+    duration: 0.7,
+    animate(spd) {
+      sa('leg-L', `side-kick ${0.7/spd}s ease-out forwards`, '43px 98px');
+    }
+  },
+  {
+    id: 'back-kick',
+    name: 'Back Kick',
+    icon: '🔄',
+    word: 'SURPRISE!',
+    bubble: '🔄 FROM BEHIND!',
+    status: 'ok',
+    duration: 0.7,
+    animate(spd) {
+      sa('leg-L', `back-kick ${0.7/spd}s ease-out forwards`, '43px 98px');
+    }
+  },
+  {
+    id: 'finger-wag',
+    name: 'Finger Wag',
+    icon: '☝️',
+    word: 'NON NON NON!',
+    bubble: '☝️ NON NON NON!',
+    status: 'ok',
+    duration: 0.8,
+    animate(spd) {
+      sa('arm-R', `finger-wag ${0.8/spd}s ease-in-out forwards`, '63px 47px');
+    }
+  },
+  {
+    id: 'vert-split',
+    name: 'Vertical Split',
+    icon: '🦵',
+    word: 'MON DIEU!',
+    bubble: '🦵 VERTICAL SPLIT!',
+    status: 'ok',
+    duration: 0.9,
+    animate(spd) {
+      sa('leg-R', `vert-split ${0.9/spd}s ease-out forwards`, '57px 98px');
+      sa('arm-L', `flex-L ${0.5/spd}s ease-out forwards`, '37px 47px');
+    }
+  },
+  // ── NEW MOVES ──
+  {
+    id: 'tree-kick-sequence',
+    name: 'Kickboxer Tree Sequence',
+    icon: '🌳',
+    word: 'TIMBER!!',
+    bubble: '🌳 KICKBOXER TRAINING!',
+    status: 'wip',
+    duration: 5.5,
+    holdMs: 6500,
+    animate(spd) { kickboxerSequence(spd); }
+  },
+  {
+    id: 'jump-kick-splits',
+    name: 'Jump Kick Splits (1 leg)',
+    icon: '🚀',
+    word: 'IMPOSSIBLE!!',
+    bubble: '🚀 JUMP — KICK — SPLITS!',
+    status: 'ok',
+    duration: 1.9,
+    holdMs: 3200,
+    animate(spd) {
+      const t = (1.9 / spd).toFixed(2) + 's';
+      sa('fig-full', `jks-figure ${t} cubic-bezier(0.25,0.46,0.45,0.94) forwards`, '50px 110px');
+      sa('leg-R',    `jks-leg-R  ${t} ease-in-out forwards`, '57px 98px');
+      sa('leg-L',    `jks-leg-L  ${t} ease-in-out forwards`, '42px 98px');
+      sa('arm-L',    `jks-arm-L  ${t} ease-in-out forwards`, '37px 47px');
+      sa('arm-R',    `jks-arm-R  ${t} ease-in-out forwards`, '63px 47px');
+    }
+  },
+  {
+    id: 'aerial-splits-kick',
+    name: 'Aerial Splits Kick (both legs)',
+    icon: '✈️',
+    word: "C'EST IMPOSSIBLE!!",
+    bubble: '✈️ BOTH LEGS — AERIAL SPLITS!',
+    status: 'wip',
+    duration: 2.0,
+    holdMs: 3400,
+    animate(spd) {
+      const t = (2.0 / spd).toFixed(2) + 's';
+      const ease = `${t} cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards`;
+      sa('fig-full', `jks2-figure ${ease}`, '50px 110px');
+      sa('leg-R',    `jks2-leg-R  ${ease}`, '57px 98px');
+      sa('leg-L',    `jks2-leg-L  ${ease}`, '42px 98px');
+      sa('arm-L',    `jks2-arm-L  ${ease}`, '37px 47px');
+      sa('arm-R',    `jks2-arm-R  ${ease}`, '63px 47px');
+    }
+  },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let speed      = 1.0;
+let activeId   = null;
+let resetTimer = null;
+let playAllIdx = -1;
+
+// ============================================================
+// HELPERS
+// ============================================================
+// Origin is now ignored — transform-box:fill-box + transform-origin is set in CSS.
+// The origin param is kept for backwards compat but has no effect.
+function sa(id, animation) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = animation;
+}
+
+function resetFig() {
+  ['fig-full','fig-body','fig-legs','arm-L','arm-R','leg-L','leg-R'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.animation = 'none';
+    el.style.transform = '';
+    el.style.transformOrigin = '';
+    void el.offsetWidth;
+    el.style.animation = '';
+  });
+  sa('fig-body', 'idle-breathe 2.2s ease-in-out infinite');
+  // cancel any running kick sequence
+  kickSequenceTimers.forEach(clearTimeout);
+  kickSequenceTimers = [];
+  treeCurrentLean = 0;
+  // reset tree
+  const tree = document.getElementById('tree-wrap');
+  if (tree) {
+    tree.style.animation = 'none';
+    tree.style.transform = 'rotate(0deg)';
+    void tree.offsetWidth;
+    tree.style.transform = '';
+  }
+  // remove any leaves / chips
+  document.querySelectorAll('.leaf,.chip').forEach(l => l.remove());
+  hideBubble();
+  document.querySelectorAll('.move-btn').forEach(b => b.classList.remove('active'));
+  activeId = null;
+}
+
+// ============================================================
+//  KICKBOXER TREE SEQUENCE  — 5 kicks baked into one animation each
+//  leg-L kicks LEFT (negative rotation) toward tree on the left
+// ============================================================
+let treeCurrentLean = 0;
+let kickSequenceTimers = [];
+
+function kickboxerSequence(spd) {
+  kickSequenceTimers.forEach(clearTimeout);
+  kickSequenceTimers = [];
+  treeCurrentLean = 0;
+
+  // Total sequence duration = 5s at 1× speed
+  const totalMs = 5000;
+  const dur = `${(totalMs / 1000 / spd).toFixed(2)}s`;
+
+  // Fire all 3 baked animations simultaneously — one call each, no setTimeout chaining
+  sa('leg-L',   `kick-5x-leg  ${dur} linear forwards`);
+  sa('fig-full', `kick-5x-lean ${dur} linear forwards`);
+
+  const tree = document.getElementById('tree-wrap');
+  if (tree) {
+    tree.style.transformOrigin = 'bottom center';
+    tree.style.animation = 'none';
+    void tree.offsetWidth;
+    tree.style.animation = `kick-5x-tree ${dur} linear forwards`;
+  }
+
+  // Particle & word effects timed to each kick's impact (% of totalMs)
+  // Impacts at 10%, 30%, 50%, 70%, 91% of totalMs
+  const kicks = [
+    { pct: 0.10, leaves: 5,  chips: 2,  word: 'HYA!',     bubble: '🦵 1' },
+    { pct: 0.30, leaves: 8,  chips: 4,  word: 'BANG!',     bubble: '🦵 2' },
+    { pct: 0.50, leaves: 11, chips: 6,  word: 'CRACK!',    bubble: '💥 3' },
+    { pct: 0.70, leaves: 15, chips: 8,  word: 'SNAP!',     bubble: '🌳 4' },
+    { pct: 0.91, leaves: 25, chips: 12, word: 'TIMBER!!!', bubble: '🌳💥 TIMBER!!!' },
+  ];
+
+  kicks.forEach((k, i) => {
+    const t = setTimeout(() => {
+      spawnLeaves(spd, k.leaves, i + 1);
+      spawnChips(spd, k.chips);
+      showWord(k.word);
+      showBubble(k.bubble);
+      log(`Kick ${i+1}/5${i===4?' — TIMBER!':''}`, i===4?'fire':'ok');
+      if (i === 4) {
+        // Final kick — dust cloud after tree hits ground (~900ms later)
+        const td = setTimeout(() => spawnDust(spd), 900 / spd);
+        kickSequenceTimers.push(td);
+        log('TREE DOWN! 🌳💥', 'fire');
+      }
+    }, k.pct * totalMs / spd);
+    kickSequenceTimers.push(t);
+  });
+}
+
+// ── PARTICLE HELPERS ──
+
+function spawnLeaves(spd, count, intensity) {
+  const stage = document.getElementById('stage');
+  const tree  = document.getElementById('tree-wrap');
+  if (!tree) return;
+  const tRect = tree.getBoundingClientRect();
+  const sRect = stage.getBoundingClientRect();
+  const tx = tRect.left - sRect.left + tRect.width / 2;
+  const ty = tRect.top  - sRect.top  + 30 + (treeCurrentLean * 0.5);
+
+  const leafEmoji = ['🍃','🍂','🌿','🍀','🌱','🍃','🍂'];
+  for (let i = 0; i < count; i++) {
+    const l = document.createElement('div');
+    l.className = 'leaf';
+    l.textContent = leafEmoji[Math.floor(Math.random() * leafEmoji.length)];
+    // Fan spread — higher intensity = wider spray
+    const spread = 120 + intensity * 15;
+    const angle  = -spread + Math.random() * spread * 2;
+    const dist   = 35 + Math.random() * (60 + intensity * 8);
+    const rad    = angle * Math.PI / 180;
+    const lx     = Math.round(Math.cos(rad) * dist);
+    const ly     = Math.round(Math.sin(rad) * dist + 50);
+    const lr     = Math.round(-300 + Math.random() * 600);
+    l.style.cssText = `
+      left:${tx + (Math.random()-0.5)*40}px;
+      top:${ty + (Math.random()-0.5)*30}px;
+      --lx:${lx}px;--ly:${ly}px;--lr:${lr}deg;
+      animation:leaf-fall ${(0.5+Math.random()*1.0)/spd}s ease-out ${(Math.random()*0.4)/spd}s forwards;
+      font-size:${9+Math.floor(Math.random()*8)}px;
+    `;
+    stage.appendChild(l);
+    setTimeout(() => l.remove(), (2000/spd));
+  }
+}
+
+function spawnChips(spd, count) {
+  const stage = document.getElementById('stage');
+  const tree  = document.getElementById('tree-wrap');
+  if (!tree) return;
+  const tRect = tree.getBoundingClientRect();
+  const sRect = stage.getBoundingClientRect();
+  const tx = tRect.left - sRect.left + 10;
+  const ty = tRect.top  - sRect.top  + tRect.height * 0.65;
+
+  for (let i = 0; i < count; i++) {
+    const c = document.createElement('div');
+    c.className = 'chip';
+    const cx = -15 - Math.round(Math.random() * 50);
+    const cy = -15 + Math.round(Math.random() * 40);
+    const cr = Math.round(Math.random() * 720);
+    c.style.cssText = `
+      left:${tx+(Math.random()-0.5)*12}px;
+      top:${ty+(Math.random()-0.5)*20}px;
+      --cx:${cx}px;--cy:${cy}px;--cr:${cr}deg;
+      animation:chip-fly ${(0.3+Math.random()*0.4)/spd}s ease-out forwards;
+      background:${Math.random()>0.5?'#5c3a1e':'#3a6e1e'};
+      width:${3+Math.floor(Math.random()*5)}px;
+      height:${2+Math.floor(Math.random()*3)}px;
+    `;
+    stage.appendChild(c);
+    setTimeout(() => c.remove(), (800/spd));
+  }
+}
+
+function spawnDust(spd) {
+  const stage = document.getElementById('stage');
+  const tree  = document.getElementById('tree-wrap');
+  if (!tree) return;
+  const tRect = tree.getBoundingClientRect();
+  const sRect = stage.getBoundingClientRect();
+  // Dust appears where the treetop hits the ground (90deg rotation)
+  const dx = tRect.left - sRect.left + tRect.height * 0.9;
+  const dy = sRect.height - 130;
+
+  for (let i = 0; i < 4; i++) {
+    const d = document.createElement('div');
+    d.style.cssText = `
+      position:absolute;
+      left:${dx + (Math.random()-0.5)*30}px;
+      top:${dy + (Math.random()-0.5)*10}px;
+      width:${20+Math.random()*20}px;
+      height:${20+Math.random()*20}px;
+      border-radius:50%;
+      background:rgba(180,140,80,0.35);
+      pointer-events:none;
+      z-index:30;
+      animation:dust-puff ${(0.8+Math.random()*0.4)/spd}s ease-out forwards;
+    `;
+    stage.appendChild(d);
+    setTimeout(() => d.remove(), (1500/spd));
+  }
+  log('💨 Dust cloud!', 'info');
+}
+
+function showWord(text) {
+  const el = document.getElementById('action-word');
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.textContent = text;
+  el.style.animation = 'word-pop 1s cubic-bezier(0.175,0.885,0.32,1.275) forwards';
+}
+
+function showBubble(text) {
+  const b = document.getElementById('bubble');
+  b.textContent = text;
+  b.classList.add('show');
+}
+function hideBubble() {
+  document.getElementById('bubble').classList.remove('show');
+}
+
+function log(msg, type='info') {
+  const l = document.getElementById('log');
+  const d = document.createElement('div');
+  d.className = `entry ${type}`;
+  d.textContent = `> ${msg}`;
+  l.appendChild(d);
+  l.scrollTop = l.scrollHeight;
+}
+
+function clearLog() {
+  document.getElementById('log').innerHTML = '';
+}
+
+// ============================================================
+// FIRE A MOVE
+// ============================================================
+function fireMove(move) {
+  clearTimeout(resetTimer);
+  resetFig();
+
+  activeId = move.id;
+  document.querySelectorAll('.move-btn').forEach(b => b.classList.toggle('active', b.dataset.id === move.id));
+
+  showWord(move.word);
+  showBubble(move.bubble);
+
+  log(`Playing: ${move.name}  (${(move.duration/speed).toFixed(2)}s @ ${speed}×)`, 'fire');
+
+  move.animate(speed);
+
+  const hold = move.holdMs || 1800;
+  resetTimer = setTimeout(() => {
+    resetFig();
+    log(`Reset after ${move.name}`, 'info');
+  }, hold / speed);
+}
+
+// ============================================================
+// CONTROLS
+// ============================================================
+function updateSpeed(val) {
+  speed = val / 100;
+  document.getElementById('speed-val').textContent = speed.toFixed(1) + '×';
+}
+
+function playRandom() {
+  const m = MOVES[Math.floor(Math.random() * MOVES.length)];
+  fireMove(m);
+}
+
+function playAll() {
+  playAllIdx = 0;
+  const step = () => {
+    if (playAllIdx >= MOVES.length) { playAllIdx = -1; log('Play All complete.', 'ok'); return; }
+    const m = MOVES[playAllIdx++];
+    fireMove(m);
+    const hold = (m.holdMs || 1800) / speed + 400;
+    setTimeout(step, hold);
+  };
+  step();
+}
+
+// ============================================================
+// COPY READY MOVES (for pasting into main script)
+// ============================================================
+function copyReadyMoves() {
+  const ready = MOVES.filter(m => m.status === 'ok');
+  const jsLines = ready.map(m => {
+    const body = m.animate.toString()
+      .replace(/\n/g, '\n    ')
+      .replace(/spd/g, 'speed');
+    return `  {\n    name: '${m.id}',\n    word: '${m.word}',\n    bubble: '${m.bubble}',\n    animate(speed) ${body}\n  }`;
+  });
+  const out = `// ✅ ${ready.length} approved moves — paste into STANCES array\n[\n${jsLines.join(',\n')}\n]`;
+  navigator.clipboard.writeText(out).then(() => {
+    log(`Copied ${ready.length} ✅ moves to clipboard!`, 'ok');
+  }).catch(() => {
+    log('Clipboard blocked — see console', 'info');
+    console.log(out);
+  });
+}
+
+// ============================================================
+// BUILD PANEL
+// ============================================================
+function buildPanel() {
+  const list = document.getElementById('move-list');
+  const statusLabel = { ok: '✅ DONE', wip: '🔧 WIP', new: '🆕 NEW' };
+  const statusClass = { ok: 'status-ok', wip: 'status-wip', new: 'status-new' };
+
+  MOVES.forEach(m => {
+    const btn = document.createElement('button');
+    btn.className = 'move-btn';
+    btn.dataset.id = m.id;
+    btn.innerHTML = `
+      <span class="move-icon">${m.icon}</span>
+      <span class="move-info">
+        <div class="move-name">${m.name}</div>
+        <div class="move-word">"${m.word}"</div>
+      </span>
+      <span class="move-status ${statusClass[m.status]}">${statusLabel[m.status]}</span>
+    `;
+    btn.addEventListener('click', () => fireMove(m));
+    list.appendChild(btn);
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.onload = () => {
+  buildPanel();
+  setTimeout(() => {
+    sa('fig-body', 'idle-breathe 2.2s ease-in-out infinite');
+  }, 200);
+};
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'r' || e.key === 'R') resetFig();
+  if (e.key === ' ') { e.preventDefault(); playRandom(); }
+  // Number keys 1-9 fire moves by index
+  const n = parseInt(e.key);
+  if (!isNaN(n) && n >= 1 && MOVES[n-1]) fireMove(MOVES[n-1]);
+});
+</script>
+
+</body>
+</html>

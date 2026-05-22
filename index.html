@@ -1,0 +1,2930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JCVD AI — The Muscles from Brussels Search Engine</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVBHWGG3K9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVBHWGG3K9');
+  </script>
+  <meta name="description" content="JCVD AI — The world's only search engine powered by Belgian martial arts energy. jcvdai.com">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600;700&family=Roboto:wght@300;400&display=swap');
+
+    :root {
+      --gold: #FFD700;
+      --gold-dark: #B8860B;
+      --red: #CC0000;
+      --black: #0a0a0a;
+      --dark: #141414;
+      --white: #f5f5f5;
+      --grey: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Roboto', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== PARTICLES ===== */
+    #particles {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .particle {
+      position: absolute; width: 2px; height: 2px;
+      background: var(--gold); border-radius: 50%;
+      animation: float-up linear infinite; opacity: 0;
+    }
+    @keyframes float-up {
+      0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.5; }
+      100% { opacity: 0; transform: translateY(-20px) scale(1.5); }
+    }
+
+    /* ===== HEADER ===== */
+    #header { position: relative; z-index: 10; text-align: center; padding: 28px 20px 6px; }
+
+    .logo-main {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(50px, 10vw, 100px);
+      letter-spacing: 8px;
+      background: linear-gradient(135deg, var(--gold) 0%, #fff8dc 30%, var(--gold-dark) 60%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: drop-shadow(0 0 20px rgba(255,215,0,0.4));
+      animation: logo-pulse 3s ease-in-out infinite;
+    }
+    @keyframes logo-pulse {
+      0%,100% { filter: drop-shadow(0 0 15px rgba(255,215,0,0.4)); }
+      50%      { filter: drop-shadow(0 0 40px rgba(255,215,0,0.9)); }
+    }
+    .logo-sub {
+      font-family: 'Oswald', sans-serif; font-weight: 300;
+      font-size: clamp(10px, 2vw, 15px); letter-spacing: 8px;
+      color: var(--gold); margin-top: -4px; opacity: 0.8; text-transform: uppercase;
+    }
+    .tagline { font-family: 'Oswald', sans-serif; font-size: 12px; color: #555; letter-spacing: 2px; margin-top: 6px; font-style: italic; }
+
+    /* ===== ARENA ===== */
+    #arena {
+      position: relative; z-index: 5;
+      height: 260px;
+      display: flex; align-items: flex-end; justify-content: center;
+      margin: 0 0 6px;
+      cursor: pointer;
+    }
+
+    /* Ground shadow */
+    #arena::after {
+      content: '';
+      position: absolute; bottom: 10px;
+      width: 80px; height: 12px;
+      background: radial-gradient(ellipse, rgba(255,215,0,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: shadow-pulse 2s ease-in-out infinite;
+    }
+    @keyframes shadow-pulse {
+      0%,100% { width: 80px; opacity: 0.6; }
+      50%      { width: 95px; opacity: 1; }
+    }
+
+    .jcvd-wrap {
+      position: relative;
+      width: 140px; height: 240px;
+      margin-bottom: 10px;
+    }
+
+    .jcvd-wrap svg {
+      width: 100%; height: 100%;
+      filter: drop-shadow(0 0 14px rgba(255,215,0,0.5));
+      overflow: visible;
+    }
+
+    /* ===== SPEECH BUBBLE ===== */
+    #speech-bubble {
+      position: absolute;
+      bottom: 230px; left: 50%;
+      transform: translateX(-50%) scale(0);
+      background: #1a1a00;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px; letter-spacing: 1px;
+      color: var(--gold);
+      white-space: nowrap;
+      z-index: 20;
+      pointer-events: none;
+      transition: transform 0.25s cubic-bezier(0.175,0.885,0.32,1.275), opacity 0.25s;
+      opacity: 0;
+    }
+    #speech-bubble::after {
+      content: '';
+      position: absolute; top: 100%; left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: var(--gold);
+    }
+    #speech-bubble.show { transform: translateX(-50%) scale(1); opacity: 1; }
+
+    /* ===== ALL KEYFRAME ANIMATIONS ===== */
+
+    /* IDLE */
+    @keyframes idle-breathe {
+      0%,100% { transform: translateY(0) scaleX(1); }
+      50%      { transform: translateY(-4px) scaleX(1.02); }
+    }
+
+    /* HIGH KICK */
+    @keyframes high-kick {
+      0%   { transform: rotate(0deg); }
+      30%  { transform: rotate(-125deg) translateX(8px); }
+      65%  { transform: rotate(-135deg) translateX(12px); }
+      85%  { transform: rotate(-130deg) translateX(10px); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* ROUNDHOUSE SPIN */
+    @keyframes roundhouse-spin {
+      0%   { transform: rotate(0deg) scale(1); }
+      25%  { transform: rotate(90deg) scale(1.05); }
+      50%  { transform: rotate(200deg) scale(1.1); }
+      75%  { transform: rotate(310deg) scale(1.05); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    /* JUMP KICK - whole figure bounces */
+    @keyframes jump-up {
+      0%   { transform: translateY(0) scale(1); }
+      25%  { transform: translateY(-50px) scale(1.05); }
+      50%  { transform: translateY(-55px) scale(1.05); }
+      80%  { transform: translateY(-10px) scale(1.02); }
+      90%  { transform: translateY(4px) scale(0.98); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes jump-leg {
+      0%   { transform: rotate(0deg); }
+      30%  { transform: rotate(-100deg); }
+      60%  { transform: rotate(-110deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* CLASSIC SPLITS — left leg swings left, right leg swings right */
+    @keyframes splits-leg-L {
+      0%   { transform: rotate(0deg); }
+      60%  { transform: rotate(-84deg); }
+      80%  { transform: rotate(-90deg); }
+      100% { transform: rotate(-90deg); }
+    }
+    @keyframes splits-leg-R {
+      0%   { transform: rotate(0deg); }
+      60%  { transform: rotate(84deg); }
+      80%  { transform: rotate(90deg); }
+      100% { transform: rotate(90deg); }
+    }
+    /* Whole figure sinks as hips drop to ground */
+    @keyframes splits-body-sink {
+      0%   { transform: translateY(0); }
+      60%  { transform: translateY(28px); }
+      80%  { transform: translateY(38px); }
+      100% { transform: translateY(40px); }
+    }
+
+    /* VERTICAL LEG SPLIT (one leg sky-high) */
+    @keyframes vert-split {
+      0%   { transform: rotate(0deg); }
+      40%  { transform: rotate(-155deg) translateX(5px); }
+      70%  { transform: rotate(-160deg) translateX(6px); }
+      100% { transform: rotate(-158deg) translateX(5px); }
+    }
+
+    /* DOUBLE FLEX */
+    @keyframes flex-arm-left {
+      0%   { transform: rotate(0deg) scaleX(1); }
+      50%  { transform: rotate(-85deg) scaleX(1.15); }
+      100% { transform: rotate(-80deg) scaleX(1.12); }
+    }
+    @keyframes flex-arm-right {
+      0%   { transform: rotate(0deg) scaleX(1); }
+      50%  { transform: rotate(85deg) scaleX(1.15); }
+      100% { transform: rotate(80deg) scaleX(1.12); }
+    }
+
+    /* PUNCH RIGHT */
+    @keyframes punch-right {
+      0%   { transform: rotate(0deg) scaleX(1); }
+      25%  { transform: rotate(35deg) scaleX(1.5); }
+      55%  { transform: rotate(28deg) scaleX(1.4); }
+      100% { transform: rotate(0deg) scaleX(1); }
+    }
+
+    /* DOUBLE PUNCH */
+    @keyframes dpunch-left {
+      0%   { transform: rotate(0deg) scaleX(1); }
+      30%  { transform: rotate(-40deg) scaleX(1.45); }
+      100% { transform: rotate(-30deg) scaleX(1.35); }
+    }
+    @keyframes dpunch-right {
+      0%   { transform: rotate(0deg) scaleX(1); }
+      30%  { transform: rotate(40deg) scaleX(1.45); }
+      100% { transform: rotate(30deg) scaleX(1.35); }
+    }
+
+    /* CRANE POSE */
+    @keyframes crane-leg {
+      0%   { transform: rotate(0deg); }
+      40%  { transform: rotate(-95deg) scaleY(1.05); }
+      100% { transform: rotate(-92deg); }
+    }
+    @keyframes crane-arms {
+      0%   { transform: rotate(0deg); }
+      40%  { transform: rotate(-45deg) scaleX(0.9); }
+      100% { transform: rotate(-40deg) scaleX(0.9); }
+    }
+    @keyframes crane-arms-r {
+      0%   { transform: rotate(0deg); }
+      40%  { transform: rotate(45deg) scaleX(0.9); }
+      100% { transform: rotate(40deg) scaleX(0.9); }
+    }
+
+    /* VICTORY WIGGLE */
+    @keyframes victory-whole {
+      0%   { transform: rotate(0deg) translateY(0); }
+      15%  { transform: rotate(-6deg) translateY(-8px); }
+      30%  { transform: rotate(6deg) translateY(-10px); }
+      45%  { transform: rotate(-4deg) translateY(-6px); }
+      60%  { transform: rotate(4deg) translateY(-8px); }
+      75%  { transform: rotate(-2deg) translateY(-4px); }
+      90%  { transform: rotate(2deg) translateY(-2px); }
+      100% { transform: rotate(0deg) translateY(0); }
+    }
+
+    /* MOONWALK */
+    @keyframes moonwalk {
+      0%   { transform: translateX(0) scaleX(1); }
+      20%  { transform: translateX(18px) scaleX(1); }
+      40%  { transform: translateX(28px) scaleX(-1); }
+      60%  { transform: translateX(8px) scaleX(-1); }
+      80%  { transform: translateX(-10px) scaleX(1); }
+      100% { transform: translateX(0) scaleX(1); }
+    }
+
+    /* WOBBLE (stumble) */
+    @keyframes wobble {
+      0%   { transform: rotate(0deg) translateX(0); }
+      15%  { transform: rotate(-12deg) translateX(-8px); }
+      30%  { transform: rotate(10deg) translateX(6px); }
+      45%  { transform: rotate(-8deg) translateX(-5px); }
+      60%  { transform: rotate(6deg) translateX(4px); }
+      75%  { transform: rotate(-3deg) translateX(-2px); }
+      90%  { transform: rotate(2deg) translateX(1px); }
+      100% { transform: rotate(0deg) translateX(0); }
+    }
+
+    /* SIDE KICK */
+    @keyframes side-kick {
+      0%   { transform: rotate(0deg); }
+      35%  { transform: rotate(95deg) translateY(-5px); }
+      65%  { transform: rotate(100deg) translateY(-5px); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* BACK KICK */
+    @keyframes back-kick-leg {
+      0%   { transform: rotate(0deg); }
+      40%  { transform: rotate(70deg); }
+      70%  { transform: rotate(75deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* FINGER WAG */
+    @keyframes finger-wag-arm {
+      0%   { transform: rotate(0deg); }
+      20%  { transform: rotate(-20deg); }
+      40%  { transform: rotate(20deg); }
+      60%  { transform: rotate(-15deg); }
+      80%  { transform: rotate(15deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* ===== ACTION FLASH ===== */
+    #action-flash {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle, rgba(255,215,0,0.12) 0%, transparent 70%);
+      pointer-events: none; z-index: 100; opacity: 0;
+    }
+    @keyframes do-flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+    #action-text {
+      position: fixed; top: 40%;
+      /* left is set dynamically by fireActionFX */
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(26px, 5vw, 52px);
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(255,215,0,0.7), 2px 2px 0 var(--red);
+      pointer-events: none; z-index: 200;
+      opacity: 0; letter-spacing: 3px; white-space: nowrap;
+    }
+    @keyframes text-burst {
+      0%   { transform: translate(-50%,-50%) scale(0) rotate(-8deg); opacity: 1; }
+      45%  { transform: translate(-50%,-50%) scale(1.05) rotate(2deg); opacity: 1; }
+      75%  { transform: translate(-50%,-50%) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-50%,-50%) scale(1.08) rotate(0deg); opacity: 0; }
+    }
+
+    /* ===== SEARCH SECTION ===== */
+    #search-section { position: relative; z-index: 10; max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+    .search-modes { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .mode-btn {
+      font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 2px;
+      padding: 6px 16px; border: 1px solid #333; background: transparent;
+      color: var(--grey); cursor: pointer; text-transform: uppercase;
+      transition: all 0.2s; border-radius: 2px;
+    }
+    .mode-btn:hover, .mode-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(255,215,0,0.05); }
+    .mode-btn.active { background: rgba(255,215,0,0.1); }
+
+    .search-container { position: relative; display: flex; align-items: center; }
+
+    #search-input {
+      width: 100%; padding: 16px 60px 16px 22px;
+      font-family: 'Roboto', sans-serif; font-size: 16px;
+      background: #1a1a1a; border: 2px solid #333; border-radius: 28px;
+      color: var(--white); outline: none; transition: all 0.3s; letter-spacing: 0.5px;
+    }
+    #search-input:focus { border-color: var(--gold); background: #1e1e1e; box-shadow: 0 0 0 3px rgba(255,215,0,0.08), 0 4px 20px rgba(0,0,0,0.5); }
+    #search-input::placeholder { color: #444; }
+
+    .search-btn {
+      position: absolute; right: 8px; width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--red), #880000);
+      border: none; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; font-size: 18px;
+    }
+    .search-btn:hover { background: linear-gradient(135deg, #ff2020, var(--red)); transform: scale(1.08); box-shadow: 0 0 15px rgba(204,0,0,0.5); }
+
+    .search-shortcuts { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .shortcut-pill {
+      font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 1px;
+      color: #555; border: 1px solid #222; padding: 4px 12px; border-radius: 20px;
+      cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+    }
+    .shortcut-pill:hover { color: var(--gold); border-color: #444; background: rgba(255,215,0,0.05); }
+
+    /* ===== GOOGLE BADGE ===== */
+    .google-badge {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 14px;
+      font-family: 'Oswald', sans-serif; font-size: 11px;
+      letter-spacing: 1.5px; color: #444; text-transform: uppercase;
+    }
+    .google-badge .g-dot { font-size: 15px; }
+    .google-badge strong { color: #555; font-weight: 600; }
+    .google-badge a { color: #4CAF50; text-decoration: none; border-bottom: 1px dashed #333; transition: color 0.2s; }
+    .google-badge a:hover { color: var(--gold); }
+
+    /* ===== HOMEPAGE BANNER ===== */
+    #homepage-banner {
+      max-width: 680px; margin: 18px auto 0; padding: 0 20px;
+    }
+    .homepage-card {
+      background: linear-gradient(135deg, #0d1a0d, #1a1200);
+      border: 1px solid #2a2a2a; border-left: 3px solid #4CAF50;
+      border-radius: 6px; padding: 14px 18px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .homepage-icon { font-size: 22px; flex-shrink: 0; }
+    .homepage-text { flex: 1; min-width: 180px; }
+    .homepage-title {
+      font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 2px;
+      color: #4CAF50; text-transform: uppercase; margin-bottom: 3px;
+    }
+    .homepage-desc {
+      font-size: 11px; color: #555; line-height: 1.5;
+      font-family: 'Oswald', sans-serif; letter-spacing: 0.5px;
+    }
+    .homepage-desc a { color: #4CAF50; text-decoration: none; }
+    .homepage-desc a:hover { color: var(--gold); }
+    .homepage-steps {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;
+    }
+    .homepage-step {
+      font-size: 10px; font-family: 'Roboto Mono', monospace;
+      background: #111; border: 1px solid #2a2a2a; border-radius: 3px;
+      padding: 3px 8px; color: #666;
+    }
+    .homepage-step strong { color: #888; }
+    .homepage-dismiss {
+      font-size: 17px; color: #333; cursor: pointer; flex-shrink: 0;
+      transition: color 0.2s; line-height: 1;
+    }
+    .homepage-dismiss:hover { color: #666; }
+
+    /* ===== JCVD ANSWER ===== */
+    #jcvd-answer { max-width: 680px; margin: 18px auto 0; padding: 0 20px; display: none; }
+    .answer-card {
+      background: linear-gradient(135deg, #1a1200, #1a0a0a);
+      border: 1px solid #333; border-left: 3px solid var(--gold);
+      border-radius: 8px; padding: 18px 22px; position: relative; overflow: hidden;
+    }
+    .answer-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .answer-avatar { font-family: 'Bebas Neue', cursive; font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .answer-avatar::before { content: '🥊'; font-size: 14px; }
+    .answer-text { font-size: 14px; line-height: 1.75; color: #ccc; font-style: italic; }
+    .answer-source { font-size: 11px; color: #444; margin-top: 10px; font-family: 'Oswald', sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ===== QUOTE TICKER ===== */
+    #quote-section { position: relative; z-index: 10; margin: 26px 0 8px; overflow: hidden; }
+    .quote-label { text-align: center; font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 4px; color: #2a2a2a; text-transform: uppercase; margin-bottom: 6px; }
+    .ticker-wrap { border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; padding: 9px 0; background: #0d0d0d; }
+    .ticker-content { display: flex; animation: ticker-scroll 70s linear infinite; white-space: nowrap; }
+    .ticker-content:hover { animation-play-state: paused; }
+    @keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .ticker-quote { font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 300; color: var(--grey); padding: 0 40px; letter-spacing: 1px; }
+    .ticker-quote span { color: var(--gold); font-weight: 600; }
+
+    /* ===== STATS BAR ===== */
+    #stats-bar { position: relative; z-index: 5; max-width: 680px; margin: 10px auto 18px; padding: 0 20px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+    .stat-item { text-align: center; }
+    .stat-number { font-family: 'Bebas Neue', cursive; font-size: 28px; color: var(--gold); line-height: 1; display: block; }
+    .stat-label { font-size: 9px; color: #444; letter-spacing: 2px; text-transform: uppercase; font-family: 'Oswald', sans-serif; }
+
+    /* ===== FILM GRID ===== */
+    #film-section { position: relative; z-index: 5; max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    .section-title { font-family: 'Bebas Neue', cursive; font-size: 16px; letter-spacing: 4px; color: var(--gold); text-align: center; margin-bottom: 12px; opacity: 0.6; }
+    .film-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 7px; }
+    .film-card {
+      background: #141414; border: 1px solid #222; border-radius: 4px;
+      padding: 12px 8px; text-align: center; cursor: pointer; transition: all 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .film-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--red), var(--gold)); transform: scaleX(0); transition: transform 0.2s; }
+    .film-card:hover::before { transform: scaleX(1); }
+    .film-card:hover { background: #1a1a1a; border-color: #333; transform: translateY(-2px); }
+    .film-emoji { font-size: 22px; display: block; margin-bottom: 5px; }
+    .film-title { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 1px; color: #888; text-transform: uppercase; line-height: 1.3; }
+    .film-year { font-size: 9px; color: #444; margin-top: 2px; }
+
+    /* Film link popup */
+    #film-popup {
+      position: fixed; inset: 0; z-index: 600;
+      display: none; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.75);
+    }
+    #film-popup.show { display: flex; }
+    .film-popup-box {
+      background: #141414; border: 1px solid #333; border-radius: 10px;
+      padding: 24px 28px; min-width: 260px; max-width: 320px;
+      position: relative; text-align: center;
+    }
+    .film-popup-emoji { font-size: 36px; display: block; margin-bottom: 6px; }
+    .film-popup-title { font-family: 'Bebas Neue', cursive; font-size: 22px; letter-spacing: 3px; color: var(--gold); }
+    .film-popup-year  { font-size: 12px; color: #555; margin-bottom: 18px; font-family: 'Roboto', sans-serif; }
+    .film-popup-links { display: flex; flex-direction: column; gap: 10px; }
+    .film-popup-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 16px; border-radius: 6px; text-decoration: none;
+      font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 1.5px;
+      transition: all 0.18s; border: 1px solid #222;
+    }
+    .film-popup-link:hover { transform: translateX(3px); border-color: #444; }
+    .film-popup-link.wiki { color: #e8e8e8; background: #1c1c1c; }
+    .film-popup-link.wiki:hover { background: #252525; }
+    .film-popup-link.imdb { color: #f5c518; background: #1a1800; border-color: #3a3000; }
+    .film-popup-link.imdb:hover { background: #222100; }
+    .film-popup-link.yt   { color: #ff4444; background: #1a0000; border-color: #3a0000; }
+    .film-popup-link.yt:hover { background: #220000; }
+    .film-popup-close {
+      position: absolute; top: 10px; right: 12px;
+      background: none; border: none; color: #555; font-size: 18px;
+      cursor: pointer; line-height: 1; transition: color 0.15s;
+    }
+    .film-popup-close:hover { color: var(--gold); }
+
+    /* ===== FOOTER ===== */
+    #footer { position: relative; z-index: 5; text-align: center; padding: 18px 20px 24px; border-top: 1px solid #111; margin-top: 24px; }
+    .footer-text { font-family: 'Oswald', sans-serif; font-size: 11px; color: #333; letter-spacing: 2px; text-transform: uppercase; }
+    .footer-belt { display: flex; justify-content: center; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
+    .belt-flag { font-size: 20px; cursor: default; filter: grayscale(0.3); transition: filter 0.2s; }
+    .belt-flag:hover { filter: grayscale(0); }
+
+    /* ===== LOADING ===== */
+    #loading-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--black); z-index: 1000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.6s;
+    }
+    .loading-text { font-family: 'Bebas Neue', cursive; font-size: 44px; color: var(--gold); letter-spacing: 8px; animation: load-pulse 0.6s ease-in-out infinite alternate; }
+    @keyframes load-pulse { from { opacity: 0.2; } to { opacity: 1; } }
+    .loading-sub { font-family: 'Oswald', sans-serif; font-size: 12px; color: #444; letter-spacing: 4px; margin-top: 8px; text-transform: uppercase; }
+    .loading-icon { font-size: 64px; margin-bottom: 12px; animation: roundhouse-spin 1.4s ease-in-out infinite; }
+
+    /* ===== CUSTOMISER ===== */
+    #cust-btn { display:block; margin: -4px auto 10px; background:none; border:1px solid #222; color:#444; font-size:9px; letter-spacing:2px; padding:4px 10px; border-radius:3px; cursor:pointer; text-transform:uppercase; transition:all 0.2s; position:relative; z-index:10; font-family:'Oswald',sans-serif; }
+    #cust-btn:hover { border-color:#555; color:#777; }
+    #cust-panel { display:none; max-width:300px; margin:0 auto 14px; background:#0e0e0e; border:1px solid #222; border-radius:6px; padding:12px 14px; position:relative; z-index:10; }
+    .cust-row { margin-bottom:10px; }
+    .cust-row:last-child { margin-bottom:0; }
+    .cust-label { font-size:8px; letter-spacing:2px; color:#444; text-transform:uppercase; margin-bottom:6px; font-family:'Oswald',sans-serif; }
+    .cust-swatches { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .cust-swatch { width:20px; height:20px; border-radius:50%; cursor:pointer; border:2px solid transparent; transition:transform 0.15s, border-color 0.15s; flex-shrink:0; }
+    .cust-swatch:hover { transform:scale(1.2); }
+    .cust-swatch.cust-active { border-color:#FFD700; }
+    .cust-tag { font-size:8px; letter-spacing:1px; color:#555; border:1px solid #222; border-radius:3px; padding:3px 8px; cursor:pointer; text-transform:uppercase; transition:all 0.15s; font-family:'Oswald',sans-serif; white-space:nowrap; }
+    .cust-tag:hover { border-color:#555; color:#888; }
+    .cust-tag.cust-active { border-color:#c9a227; color:#c9a227; }
+
+    /* ===== RESULTS OVERLAY ===== */
+    /* ===== RESULTS PAGE — Google-style ===== */
+    #results-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: #fff; z-index: 500;
+      display: none; flex-direction: column; align-items: stretch; overflow-y: auto;
+    }
+
+    /* Top bar */
+    .res-topbar {
+      width: 100%; background: #fff; border-bottom: 1px solid #e0e0e0;
+      padding: 10px 16px; display: flex; align-items: center; gap: 14px;
+      position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .res-logo {
+      font-family: 'Bebas Neue', cursive; font-size: 30px; letter-spacing: 3px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      white-space: nowrap; flex-shrink: 0; cursor: pointer; line-height: 1;
+    }
+    .res-logo em { -webkit-text-fill-color: var(--red); font-style: normal; font-size: 20px; }
+    .res-searchbox {
+      flex: 1; max-width: 580px; display: flex; align-items: center;
+      border: 1px solid #dfe1e5; border-radius: 24px; padding: 7px 18px;
+      transition: box-shadow 0.2s; background: #fff;
+    }
+    .res-searchbox:focus-within {
+      box-shadow: 0 1px 6px rgba(32,33,36,.3); border-color: transparent;
+    }
+    .res-searchbox input {
+      flex: 1; border: none; outline: none; font-size: 15px; color: #202124;
+      font-family: 'Roboto', sans-serif; background: transparent;
+    }
+    .res-searchbox-btn {
+      background: none; border: none; cursor: pointer; font-size: 17px; padding: 0 0 0 8px; color: #4285f4;
+    }
+    #sound-toggle {
+      background: none; border: 1px solid #dfe1e5; border-radius: 20px;
+      padding: 6px 14px; cursor: pointer; font-size: 13px; white-space: nowrap;
+      color: #5f6368; font-family: 'Roboto', sans-serif;
+      transition: all 0.2s; flex-shrink: 0;
+    }
+    #sound-toggle:hover { border-color: var(--gold-dark); color: #202124; }
+    #sound-toggle.on { border-color: var(--gold); color: var(--gold-dark); background: rgba(255,215,0,0.06); }
+    .res-close-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid #dfe1e5;
+      background: none; cursor: pointer; color: #5f6368; font-size: 16px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .res-close-btn:hover { border-color: #d93025; color: #d93025; }
+
+    /* Tab bar */
+    .res-tabs {
+      width: 100%; border-bottom: 1px solid #e0e0e0; display: flex; align-items: center;
+      padding: 0 max(20px, calc(50% - 326px - 100px)); background: #fff; overflow-x: auto;
+    }
+    .res-tab {
+      font-family: 'Roboto', sans-serif; font-size: 13px; color: #5f6368;
+      padding: 12px 16px; cursor: pointer; border-bottom: 3px solid transparent;
+      white-space: nowrap; text-decoration: none; display: block;
+      transition: color 0.15s; flex-shrink: 0;
+    }
+    .res-tab:hover { color: #202124; background: #f8f9fa; }
+    .res-tab.active { color: #1a73e8; border-bottom-color: #1a73e8; font-weight: 500; }
+    .res-tab.jcvd-tab { color: #a07000; font-weight: 600; }
+    .res-tab.jcvd-tab:hover { color: var(--gold-dark); }
+
+    /* Content area */
+    .res-content {
+      display: flex; justify-content: center;
+      padding: 0 20px; min-height: calc(100vh - 110px);
+    }
+    .res-main { width: 100%; max-width: 652px; padding: 20px 16px 20px 0; }
+
+    /* Edge figures */
+    .edge-figure {
+      position: sticky; top: 130px; width: 90px; flex-shrink: 0; align-self: flex-start;
+      height: 190px; margin-top: 20px;
+    }
+    .edge-left { padding-right: 10px; }
+    .edge-right { padding-left: 10px; }
+    .edge-figure svg { width: 100%; height: 100%; overflow: visible; }
+    .ef-body { animation: ef-idle 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+    @keyframes ef-idle { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+    .ef-leg-kick { transform-box: fill-box; transform-origin: 50% 0%; }
+    .ef-arm-punch { transform-box: fill-box; transform-origin: 50% 0%; }
+    @keyframes ef-kick-fwd {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(-15deg); }
+      45%  { transform: rotate(105deg); }
+      65%  { transform: rotate(108deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes ef-punch-fwd {
+      0%   { transform: rotate(0deg) scaleX(1); }
+      20%  { transform: rotate(30deg) scaleX(1.45); }
+      50%  { transform: rotate(25deg) scaleX(1.4); }
+      100% { transform: rotate(0deg) scaleX(1); }
+    }
+    @keyframes ef-kick-back {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(-15deg); }
+      45%  { transform: rotate(-105deg); }
+      65%  { transform: rotate(-108deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* Result count */
+    .res-count { font-size: 13px; color: #70757a; margin-bottom: 20px; font-family: 'Roboto', sans-serif; }
+
+    /* JCVD AI snippet */
+    .jcvd-snippet {
+      border: 1px solid #dfe1e5; border-radius: 8px; padding: 16px 20px; margin-bottom: 28px;
+    }
+    .jcvd-snippet-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .jcvd-snippet-icon {
+      width: 26px; height: 26px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; flex-shrink: 0;
+    }
+    .jcvd-snippet-label { font-family: 'Bebas Neue', cursive; font-size: 13px; letter-spacing: 2px; color: #a07000; }
+    .jcvd-snippet-text { font-size: 14px; color: #4d5156; line-height: 1.65; font-style: italic; }
+    .jcvd-snippet-source { font-size: 12px; color: #70757a; margin-top: 10px; display: flex; align-items: center; gap: 6px; }
+    .jcvd-snippet-google { margin-top: 10px; }
+    .jcvd-snippet-google a { font-size: 13px; color: #1a73e8; text-decoration: none; }
+    .jcvd-snippet-google a:hover { text-decoration: underline; }
+
+    /* Result items */
+    .result-item { margin-bottom: 30px; }
+    .result-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .result-favicon {
+      width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex; align-items: center; justify-content: center; font-size: 8px;
+    }
+    .result-url { font-size: 13px; color: #202124; font-family: 'Roboto', sans-serif; }
+    .result-title {
+      font-family: 'Roboto', sans-serif; font-size: 20px; font-weight: 400;
+      color: #1a0dab; cursor: pointer; margin-bottom: 5px; line-height: 1.3;
+      transition: color 0.1s; display: inline;
+    }
+    .result-title:hover { color: #4285f4; text-decoration: underline; }
+    .result-snippet { font-size: 14px; color: #4d5156; line-height: 1.58; font-family: 'Roboto', sans-serif; }
+    .result-snippet .hl { color: #202124; font-weight: 500; }
+    .result-badge {
+      display: inline-block; font-size: 9px; background: var(--red); color: white;
+      padding: 2px 6px; border-radius: 2px; margin-left: 8px; letter-spacing: 1px;
+      vertical-align: middle; font-family: 'Oswald', sans-serif;
+    }
+    .result-date { font-size: 13px; color: #70757a; margin-right: 6px; }
+
+    /* People also ask */
+    .paa-section { margin-bottom: 28px; }
+    .paa-title { font-size: 18px; color: #202124; font-family: 'Roboto', sans-serif; font-weight: 400; margin-bottom: 12px; }
+    .paa-item { border: 1px solid #dfe1e5; border-radius: 8px; margin-bottom: 4px; overflow: hidden; }
+    .paa-q {
+      padding: 14px 16px; font-size: 14px; color: #202124; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fff; user-select: none; font-family: 'Roboto', sans-serif;
+    }
+    .paa-q:hover { background: #f8f9fa; }
+    .paa-chevron { color: #70757a; font-size: 11px; transition: transform 0.2s; flex-shrink: 0; margin-left: 12px; }
+    .paa-answer { padding: 0 16px 14px; font-size: 14px; color: #4d5156; line-height: 1.6; display: none; font-style: italic; font-family: 'Roboto', sans-serif; }
+    .paa-item.open .paa-chevron { transform: rotate(180deg); }
+    .paa-item.open .paa-answer { display: block; }
+
+    /* Google button */
+    .see-google-btn {
+      display: inline-block; padding: 10px 28px; background: #1a73e8; color: #fff;
+      border-radius: 4px; font-family: 'Roboto', sans-serif; font-size: 14px;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .see-google-btn:hover { background: #1557b0; }
+    .res-footer-note {
+      text-align: center; font-size: 12px; color: #70757a; padding: 16px;
+      border-top: 1px solid #e0e0e0; margin-top: 10px;
+    }
+
+
+    /* ===== LANGUAGE PICKER ===== */
+    #lang-bar {
+      display: flex; justify-content: center; gap: 4px;
+      margin-top: 10px; flex-wrap: wrap;
+    }
+    .lang-btn {
+      background: none; border: 1px solid #333; border-radius: 4px;
+      padding: 4px 10px; cursor: pointer; font-size: 11px; line-height: 1.4;
+      transition: all 0.2s; font-family: 'Oswald', sans-serif; letter-spacing: 1px;
+      opacity: 0.5; color: var(--white);
+    }
+    .lang-btn:hover { border-color: #666; opacity: 1; }
+    .lang-btn.active { border-color: var(--gold); opacity: 1; background: rgba(255,215,0,0.07); }
+
+    @media (max-width: 600px) {
+      /* Arena */
+      #arena { height: 210px; }
+      .jcvd-wrap { width: 115px; height: 195px; }
+
+      /* Header */
+      .logo-sub { font-size: 11px; letter-spacing: 4px; }
+      .tagline { font-size: 11px; letter-spacing: 0; padding: 0 12px; }
+
+      /* Lang bar — horizontal scroll, no wrap */
+      #lang-bar { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 0 16px 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      #lang-bar::-webkit-scrollbar { display: none; }
+      .lang-btn { flex-shrink: 0; font-size: 11px; padding: 4px 10px; }
+
+      /* Customise button */
+      #cust-btn { font-size: 10px; padding: 5px 14px; }
+      #cust-panel { max-width: 100%; margin: 0 12px 14px; }
+
+      /* Search section */
+      #search-section { padding: 0 12px; }
+      .search-modes { gap: 6px; }
+      .mode-btn { font-size: 11px; padding: 6px 12px; letter-spacing: 1px; }
+      .search-input-field { font-size: 16px; }
+      .shortcut-pill { font-size: 12px; padding: 5px 12px; }
+      .search-shortcuts { gap: 6px; }
+
+      /* Google badge */
+      .google-badge { font-size: 10px; margin-top: 8px; }
+
+      /* JCVD answer */
+      .answer-text { font-size: 15px; line-height: 1.8; }
+
+      /* Homepage banner — simplify */
+      .homepage-card { flex-direction: column; gap: 8px; }
+      .homepage-steps { flex-direction: column; gap: 4px; }
+      .homepage-step:not(:first-child) { display: none; }
+      .homepage-desc { font-size: 12px; }
+
+      /* Hide sections that don't work well on mobile */
+      .ticker-wrap { display: none; }
+      #stats-bar { display: none; }
+      #film-section { display: none; }
+      .footer-belt { display: none; }
+
+      /* Results page mobile */
+      .edge-figure { display: none; }
+      .res-tabs { padding: 0 8px; }
+      .res-main { padding: 12px 0; }
+      .res-count { font-size: 12px; }
+      .result-title { font-size: 17px; }
+      .jcvd-snippet { padding: 12px 14px; }
+      #sound-toggle { display: none; }
+    }
+
+    /* ===== SVG TRANSFORM-BOX FIX — pivots from each element's own bbox ===== */
+    #fig-full, #fig-body, #fig-legs {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+    }
+    #leg-L, #leg-R {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;   /* top-centre = hip joint */
+    }
+    #arm-L, #arm-R {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;   /* top-centre = shoulder */
+    }
+
+    /* ===== TREE (Kickboxer sequence) ===== */
+    #tree-wrap {
+      position: absolute;
+      bottom: 10px;
+      left: calc(50% - 155px);
+      transform-origin: bottom center;
+      width: 80px;
+      height: 220px;
+      pointer-events: none;
+      display: none;
+      z-index: 4;
+    }
+    #tree-wrap.visible { display: block; }
+    #tree-wrap svg { width: 100%; overflow: visible; }
+
+    .leaf {
+      position: absolute;
+      font-size: 14px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 30;
+    }
+    @keyframes leaf-fall {
+      0%   { opacity: 1; transform: translate(0,0) rotate(0deg) scale(1); }
+      30%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--lx), var(--ly)) rotate(var(--lr)) scale(0.5); }
+    }
+    .chip {
+      position: absolute;
+      width: 5px; height: 3px;
+      background: #5c3a1e;
+      border-radius: 1px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 30;
+    }
+    @keyframes chip-fly {
+      0%   { opacity: 1; transform: translate(0,0) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--cx), var(--cy)) rotate(var(--cr)); }
+    }
+    @keyframes dust-puff {
+      0%   { transform: scale(0); opacity: 0.9; }
+      40%  { transform: scale(1.6); opacity: 0.7; }
+      100% { transform: scale(3) translateY(-20px); opacity: 0; }
+    }
+
+    /* ===== KICKBOXER 5-KICK BAKED SEQUENCE ===== */
+    @keyframes kick-5x-leg {
+      0%    { transform: rotate(0deg); }
+      4%    { transform: rotate(-8deg); }
+      10%   { transform: rotate(65deg); }
+      13%   { transform: rotate(62deg); }
+      18%   { transform: rotate(0deg); }
+      20%   { transform: rotate(0deg); }
+      24%   { transform: rotate(-8deg); }
+      30%   { transform: rotate(65deg); }
+      33%   { transform: rotate(62deg); }
+      38%   { transform: rotate(0deg); }
+      40%   { transform: rotate(0deg); }
+      44%   { transform: rotate(-8deg); }
+      50%   { transform: rotate(65deg); }
+      53%   { transform: rotate(62deg); }
+      58%   { transform: rotate(0deg); }
+      60%   { transform: rotate(0deg); }
+      64%   { transform: rotate(-8deg); }
+      70%   { transform: rotate(65deg); }
+      73%   { transform: rotate(62deg); }
+      78%   { transform: rotate(0deg); }
+      80%   { transform: rotate(0deg); }
+      84%   { transform: rotate(-12deg); }
+      91%   { transform: rotate(70deg); }
+      94%   { transform: rotate(68deg); }
+      100%  { transform: rotate(0deg); }
+    }
+    @keyframes kick-5x-lean {
+      0%    { transform: translate(0,0) rotate(0deg); }
+      3%    { transform: translate(5px,-3px) rotate(3deg); }
+      10%   { transform: translate(-15px,9px) rotate(-7deg); }
+      18%   { transform: translate(-2px,1px) rotate(-1deg); }
+      20%   { transform: translate(0,0) rotate(0deg); }
+      23%   { transform: translate(5px,-3px) rotate(3deg); }
+      30%   { transform: translate(-15px,9px) rotate(-7deg); }
+      38%   { transform: translate(-2px,1px) rotate(-1deg); }
+      40%   { transform: translate(0,0) rotate(0deg); }
+      43%   { transform: translate(5px,-3px) rotate(3deg); }
+      50%   { transform: translate(-15px,9px) rotate(-7deg); }
+      58%   { transform: translate(-2px,1px) rotate(-1deg); }
+      60%   { transform: translate(0,0) rotate(0deg); }
+      63%   { transform: translate(5px,-3px) rotate(3deg); }
+      70%   { transform: translate(-15px,9px) rotate(-7deg); }
+      78%   { transform: translate(-2px,1px) rotate(-1deg); }
+      80%   { transform: translate(0,0) rotate(0deg); }
+      83%   { transform: translate(8px,-4px) rotate(5deg); }
+      91%   { transform: translate(-18px,11px) rotate(-9deg); }
+      100%  { transform: translate(0,0) rotate(0deg); }
+    }
+    @keyframes kick-5x-tree {
+      0%,9%   { transform: rotate(0deg); }
+      12%     { transform: rotate(-14deg); }
+      17%     { transform: rotate(-4deg); }
+      20%,29% { transform: rotate(-8deg); }
+      32%     { transform: rotate(-26deg); }
+      37%     { transform: rotate(-13deg); }
+      40%,49% { transform: rotate(-18deg); }
+      52%     { transform: rotate(-42deg); }
+      57%     { transform: rotate(-28deg); }
+      60%,69% { transform: rotate(-32deg); }
+      72%     { transform: rotate(-58deg); }
+      77%     { transform: rotate(-44deg); }
+      80%,89% { transform: rotate(-50deg); }
+      92%     { transform: rotate(-44deg); }
+      100%    { transform: rotate(-96deg) translateX(-32px) translateY(12px); }
+    }
+
+    /* ===== JUMP KICK INTO SPLITS (1 leg) ===== */
+    @keyframes jks-figure {
+      0%   { transform: translateY(0); }
+      18%  { transform: translateY(-70px) scaleX(1.04); }
+      48%  { transform: translateY(-68px); }
+      68%  { transform: translateY(-10px); }
+      76%  { transform: translateY(4px) scaleX(0.97); }
+      82%  { transform: translateY(0); }
+      100% { transform: translateY(42px); }
+    }
+    @keyframes jks-leg-R {
+      0%   { transform: rotate(0deg); }
+      15%  { transform: rotate(-30deg); }
+      35%  { transform: rotate(-120deg); }
+      52%  { transform: rotate(-115deg); }
+      70%  { transform: rotate(-15deg); }
+      78%  { transform: rotate(0deg); }
+      100% { transform: rotate(90deg); }
+    }
+    @keyframes jks-leg-L {
+      0%,78% { transform: rotate(0deg); }
+      100%   { transform: rotate(-90deg); }
+    }
+    @keyframes jks-arm-L {
+      0%   { transform: rotate(0deg); }
+      20%  { transform: rotate(-40deg); }
+      65%  { transform: rotate(-20deg); }
+      78%  { transform: rotate(0deg); }
+      100% { transform: rotate(-82deg); }
+    }
+    @keyframes jks-arm-R {
+      0%   { transform: rotate(0deg); }
+      20%  { transform: rotate(40deg); }
+      65%  { transform: rotate(20deg); }
+      78%  { transform: rotate(0deg); }
+      100% { transform: rotate(82deg); }
+    }
+
+    /* ===== AERIAL SPLITS KICK (both legs) ===== */
+    @keyframes jks2-figure {
+      0%   { transform: translateY(0) scaleX(1); }
+      18%  { transform: translateY(-78px) scaleX(1.06); }
+      48%  { transform: translateY(-74px) scaleX(1.08); }
+      68%  { transform: translateY(-12px) scaleX(1); }
+      76%  { transform: translateY(5px) scaleX(0.96); }
+      83%  { transform: translateY(0); }
+      100% { transform: translateY(44px); }
+    }
+    @keyframes jks2-leg-R {
+      0%   { transform: rotate(0deg); }
+      15%  { transform: rotate(20deg); }
+      38%  { transform: rotate(100deg); }
+      52%  { transform: rotate(98deg); }
+      70%  { transform: rotate(15deg); }
+      78%  { transform: rotate(0deg); }
+      100% { transform: rotate(90deg); }
+    }
+    @keyframes jks2-leg-L {
+      0%   { transform: rotate(0deg); }
+      15%  { transform: rotate(-20deg); }
+      38%  { transform: rotate(-100deg); }
+      52%  { transform: rotate(-98deg); }
+      70%  { transform: rotate(-15deg); }
+      78%  { transform: rotate(0deg); }
+      100% { transform: rotate(-90deg); }
+    }
+    @keyframes jks2-arm-L {
+      0%   { transform: rotate(0deg); }
+      20%  { transform: rotate(-55deg); }
+      55%  { transform: rotate(-65deg); }
+      78%  { transform: rotate(0deg); }
+      100% { transform: rotate(-84deg); }
+    }
+    @keyframes jks2-arm-R {
+      0%   { transform: rotate(0deg); }
+      20%  { transform: rotate(55deg); }
+      55%  { transform: rotate(65deg); }
+      78%  { transform: rotate(0deg); }
+      100% { transform: rotate(84deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loading-overlay">
+  <div class="loading-icon">🥋</div>
+  <div class="loading-text">JCVD AI</div>
+  <div class="loading-sub">jcvdai.com — Warming up the splits...</div>
+</div>
+
+<div id="particles"></div>
+<div id="action-flash"></div>
+<div id="action-text"></div>
+
+<div id="main">
+
+  <!-- HEADER -->
+  <div id="header">
+    <div class="logo-main">JCVD AI</div>
+    <div class="logo-sub" id="logo-sub">The Muscles from Brussels Search Engine</div>
+    <div class="tagline" id="tagline">"The only search engine that does the splits" — Jean-Claude Van Damme, probably &nbsp;·&nbsp; jcvdai.com</div>
+    <div id="lang-bar">
+      <button class="lang-btn active" onclick="setLanguage('en')" title="English">EN</button>
+      <button class="lang-btn" onclick="setLanguage('fr')" title="Français">FR</button>
+      <button class="lang-btn" onclick="setLanguage('es')" title="Español">ES</button>
+      <button class="lang-btn" onclick="setLanguage('pt')" title="Português">PT</button>
+      <button class="lang-btn" onclick="setLanguage('de')" title="Deutsch">DE</button>
+      <button class="lang-btn" onclick="setLanguage('it')" title="Italiano">IT</button>
+      <button class="lang-btn" onclick="setLanguage('nl')" title="Nederlands">NL</button>
+      <button class="lang-btn" onclick="setLanguage('ru')" title="Русский">RU</button>
+      <button class="lang-btn" onclick="setLanguage('ja')" title="日本語">JA</button>
+      <button class="lang-btn" onclick="setLanguage('th')" title="ภาษาไทย">TH</button>
+    </div>
+  </div>
+
+  <!-- ARENA -->
+  <div id="arena" onclick="idleClick()" title="Click me for a move!">
+    <div id="speech-bubble">💬 ...</div>
+
+    <!-- TREE — shown only during kickboxer sequence -->
+    <div id="tree-wrap">
+      <svg viewBox="0 0 70 160" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+        <path d="M28 155 Q20 158 15 155" stroke="#4a2e10" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M42 155 Q50 158 55 155" stroke="#4a2e10" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="26" y="95" width="18" height="60" rx="5" fill="#5c3a1e"/>
+        <rect x="29" y="95" width="5" height="60" rx="2" fill="#7a4f2a" opacity="0.45"/>
+        <ellipse cx="35" cy="120" rx="4" ry="3" fill="#4a2e10" opacity="0.6"/>
+        <ellipse cx="35" cy="120" rx="2" ry="1.5" fill="#3a2010" opacity="0.5"/>
+        <path d="M30 105 Q18 98 12 88" stroke="#5c3a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M40 108 Q52 100 58 92" stroke="#5c3a1e" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="35" cy="82" rx="32" ry="24" fill="#1e5c1e" opacity="0.9"/>
+        <ellipse cx="35" cy="66" rx="26" ry="21" fill="#2d7a2d"/>
+        <ellipse cx="35" cy="50" rx="20" ry="18" fill="#3a923a"/>
+        <ellipse cx="35" cy="36" rx="14" ry="14" fill="#4aaa4a"/>
+        <ellipse cx="35" cy="24" rx="9" ry="10" fill="#5cbd5c"/>
+        <ellipse cx="22" cy="60" rx="6" ry="5" fill="#4aaa4a" opacity="0.6"/>
+        <ellipse cx="48" cy="55" rx="5" ry="5" fill="#4aaa4a" opacity="0.5"/>
+        <ellipse cx="35" cy="44" rx="4" ry="4" fill="#6dcc6d" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <div class="jcvd-wrap" id="jcvd-wrap">
+      <svg viewBox="0 0 100 210" xmlns="http://www.w3.org/2000/svg" id="jcvd-svg" overflow="visible">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#FFD700"/>
+            <stop offset="100%" style="stop-color:#B8860B"/>
+          </linearGradient>
+          <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#f4c17a"/>
+            <stop offset="100%" style="stop-color:#d4956a"/>
+          </linearGradient>
+          <linearGradient id="shortGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#990000"/>
+            <stop offset="50%" style="stop-color:#CC0000"/>
+            <stop offset="100%" style="stop-color:#990000"/>
+          </linearGradient>
+        </defs>
+
+        <!-- WHOLE FIGURE wrapper for full-body moves -->
+        <g id="fig-full">
+
+          <!-- HEAD -->
+          <ellipse id="head" cx="50" cy="22" rx="13" ry="15" fill="url(#skinGrad)" stroke="#c8833e" stroke-width="0.5"/>
+          <!-- Afro (hidden by default — sits behind head in paint order) -->
+          <ellipse id="hair-afro" cx="50" cy="15" rx="19" ry="17" display="none" fill="#2a1a0a"/>
+          <!-- Hair base -->
+          <path id="hair-base" d="M37 14 Q40 6 50 8 Q60 6 63 14 Q58 10 50 11 Q42 10 37 14Z" fill="#3a2510"/>
+          <!-- Mullet (hidden by default — long sides) -->
+          <path id="hair-mullet" d="M37 14 Q30 18 29 34 Q30 44 35 47 Q39 48 40 40 Q40 26 40 14 M63 14 Q70 18 71 34 Q70 44 65 47 Q61 48 60 40 Q60 26 60 14" fill="#3a2510" display="none"/>
+          <!-- Eyes -->
+          <ellipse cx="45" cy="21" rx="2.5" ry="2" fill="#222"/>
+          <ellipse cx="55" cy="21" rx="2.5" ry="2" fill="#222"/>
+          <ellipse cx="45.6" cy="20.5" rx="0.8" ry="0.8" fill="#fff"/>
+          <ellipse cx="55.6" cy="20.5" rx="0.8" ry="0.8" fill="#fff"/>
+          <!-- Nose / mouth -->
+          <ellipse cx="50" cy="25" rx="1.5" ry="2" fill="#c8833e" opacity="0.5"/>
+          <path d="M46 29.5 Q50 33 54 29.5" stroke="#c8833e" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <!-- Ears -->
+          <ellipse id="ear-L" cx="37.5" cy="22" rx="2.5" ry="3.5" fill="url(#skinGrad)" stroke="#c8833e" stroke-width="0.4"/>
+          <ellipse id="ear-R" cx="62.5" cy="22" rx="2.5" ry="3.5" fill="url(#skinGrad)" stroke="#c8833e" stroke-width="0.4"/>
+
+          <!-- NECK -->
+          <rect x="45" y="35" width="10" height="11" rx="3" fill="url(#skinGrad)"/>
+
+          <!-- BODY (torso + limbs group for whole-body animations) -->
+          <g id="fig-body">
+
+            <!-- TORSO -->
+            <rect x="34" y="44" width="32" height="38" rx="6" fill="url(#bodyGrad)"/>
+            <!-- Chest definition -->
+            <line x1="50" y1="46" x2="50" y2="81" stroke="#b8860b" stroke-width="1.2" opacity="0.45"/>
+            <path d="M35 55 Q50 60 65 55" stroke="#b8860b" stroke-width="0.8" fill="none" opacity="0.35"/>
+            <!-- Abs -->
+            <rect x="43" y="63" width="6" height="5" rx="1.5" fill="rgba(0,0,0,0.18)"/>
+            <rect x="51" y="63" width="6" height="5" rx="1.5" fill="rgba(0,0,0,0.18)"/>
+            <rect x="43" y="70" width="6" height="5" rx="1.5" fill="rgba(0,0,0,0.18)"/>
+            <rect x="51" y="70" width="6" height="5" rx="1.5" fill="rgba(0,0,0,0.18)"/>
+            <!-- Shorts -->
+            <rect x="32" y="78" width="36" height="22" rx="4" fill="url(#shortGrad)"/>
+            <line id="shorts-line" x1="50" y1="79" x2="50" y2="100" stroke="#770000" stroke-width="1.5"/>
+            <!-- Belt -->
+            <rect x="32" y="78" width="36" height="4" rx="1" fill="#FFD700" opacity="0.8"/>
+
+            <!-- LEFT ARM (whole group, rotates from shoulder) -->
+            <g id="arm-L">
+              <rect x="24" y="44" width="11" height="30" rx="5.5" fill="url(#skinGrad)"/>
+              <!-- Glove / fist -->
+              <rect x="21" y="71" width="13" height="10" rx="4" fill="#CC0000"/>
+              <rect x="22" y="72" width="11" height="4" rx="2" fill="#aa0000"/>
+            </g>
+
+            <!-- RIGHT ARM -->
+            <g id="arm-R">
+              <rect x="65" y="44" width="11" height="30" rx="5.5" fill="url(#skinGrad)"/>
+              <!-- Glove / fist -->
+              <rect x="66" y="71" width="13" height="10" rx="4" fill="#CC0000"/>
+              <rect x="67" y="72" width="11" height="4" rx="2" fill="#aa0000"/>
+            </g>
+
+            <!-- LEGS group (for splits animation) -->
+            <g id="fig-legs">
+              <!-- LEFT LEG -->
+              <g id="leg-L">
+                <rect x="34" y="98" width="16" height="38" rx="7" fill="url(#skinGrad)"/>
+                <!-- Boot -->
+                <rect x="30" y="130" width="20" height="14" rx="4" fill="#1a1a1a"/>
+                <rect x="28" y="138" width="22" height="7" rx="3" fill="#111"/>
+                <!-- Boot highlight -->
+                <rect x="31" y="131" width="8" height="3" rx="1" fill="#333" opacity="0.6"/>
+              </g>
+
+              <!-- RIGHT LEG -->
+              <g id="leg-R">
+                <rect x="50" y="98" width="16" height="38" rx="7" fill="url(#skinGrad)"/>
+                <!-- Boot -->
+                <rect x="50" y="130" width="20" height="14" rx="4" fill="#1a1a1a"/>
+                <rect x="50" y="138" width="22" height="7" rx="3" fill="#111"/>
+                <rect x="61" y="131" width="8" height="3" rx="1" fill="#333" opacity="0.6"/>
+              </g>
+            </g>
+
+          </g><!-- /fig-body -->
+        </g><!-- /fig-full -->
+      </svg>
+    </div>
+  </div>
+
+  <!-- CUSTOMISER -->
+  <button id="cust-btn" onclick="toggleCustPanel()">🎨 Customise</button>
+  <div id="cust-panel">
+    <div class="cust-row"><div class="cust-label">Skin Tone</div><div class="cust-swatches" id="cust-skin"></div></div>
+    <div class="cust-row"><div class="cust-label">Hair Style</div><div class="cust-swatches" id="cust-hairstyle"></div></div>
+    <div class="cust-row"><div class="cust-label">Hair Colour</div><div class="cust-swatches" id="cust-haircolor"></div></div>
+    <div class="cust-row"><div class="cust-label">Shorts</div><div class="cust-swatches" id="cust-shorts"></div></div>
+  </div>
+
+  <!-- SEARCH SECTION -->
+  <div id="search-section">
+    <div class="search-modes">
+      <button class="mode-btn active" onclick="setMode('web',this)">🌐 Web</button>
+      <button class="mode-btn" onclick="setMode('jcvd',this)">🥋 Ask JCVD</button>
+      <button class="mode-btn" onclick="setMode('films',this)">🎬 Films</button>
+      <button class="mode-btn" onclick="setMode('wisdom',this)">🧠 Wisdom</button>
+    </div>
+    <div class="search-container">
+      <input type="text" id="search-input" placeholder="Search the universe... with maximum effort" autocomplete="off" onkeydown="handleKey(event)"/>
+      <button class="search-btn" onclick="doSearch()">🦵</button>
+    </div>
+    <div class="search-shortcuts">
+      <span class="shortcut-pill" onclick="quickSearch('Jean Claude Van Damme movies')">🎬 Movies</span>
+      <span class="shortcut-pill" onclick="quickSearch('JCVD epic splits Volvo')">🤸 Splits</span>
+      <span class="shortcut-pill" onclick="quickSearch('Van Damme best fight scenes')">👊 Fights</span>
+      <span class="shortcut-pill" onclick="quickSearch('JCVD Muscles from Brussels')">💪 Muscles</span>
+      <span class="shortcut-pill" onclick="quickSearch('Jean Claude Van Damme biography')">📖 Bio</span>
+      <span class="shortcut-pill" onclick="quickSearch('Bloodsport 1988 film')">🩸 Bloodsport</span>
+    </div>
+
+    <div class="google-badge">
+      <span class="g-dot">🔍</span>
+      Real search results powered by <strong>Google</strong>
+      &nbsp;·&nbsp; <span id="google-badge-text">100% of the internet &nbsp;·&nbsp; 0% of the splits</span>
+    </div>
+  </div>
+
+  <!-- HOMEPAGE BANNER -->
+  <div id="homepage-banner">
+    <div class="homepage-card">
+      <div class="homepage-icon">🏠</div>
+      <div class="homepage-text">
+        <div class="homepage-title" id="homepage-title">Make JCVD AI your homepage</div>
+        <div class="homepage-desc">
+          Real Google results. Maximum Belgian energy. Set <a href="https://jcvdai.com" target="_blank">jcvdai.com</a> as your browser homepage and start every search with the Muscles from Brussels.
+        </div>
+        <div class="homepage-steps">
+          <span class="homepage-step"><strong>Chrome:</strong> Settings → On startup → Open a specific page</span>
+          <span class="homepage-step"><strong>Firefox:</strong> Settings → Home → Custom URLs</span>
+          <span class="homepage-step"><strong>Safari:</strong> Preferences → General → Homepage</span>
+        </div>
+      </div>
+      <div class="homepage-dismiss" onclick="document.getElementById('homepage-banner').style.display='none'" title="Dismiss">✕</div>
+    </div>
+  </div>
+
+  <!-- JCVD ANSWER AREA -->
+  <div id="jcvd-answer">
+    <div class="answer-card">
+      <div class="answer-avatar" id="answer-avatar">JCVD SPEAKS:</div>
+      <div class="answer-text" id="jcvd-answer-text">Ask me anything. I have the awareness, the flexibility, and the wisdom of the Muscles from Brussels.</div>
+      <div class="answer-source" id="jcvd-answer-source">Source: JCVD AI — jcvdai.com — 100% Belgian, 100% Certified</div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div id="quote-section">
+    <div class="quote-label" id="quote-label">— Transmission from Brussels —</div>
+    <div class="ticker-wrap"><div class="ticker-content" id="ticker"></div></div>
+  </div>
+
+  <!-- STATS -->
+  <div id="stats-bar">
+    <div class="stat-item"><span class="stat-number">57</span><span class="stat-label">Films & TV</span></div>
+    <div class="stat-item"><span class="stat-number">64</span><span class="stat-label">Years Old</span></div>
+    <div class="stat-item"><span class="stat-number">∞</span><span class="stat-label">Splits Done</span></div>
+    <div class="stat-item"><span class="stat-number">1</span><span class="stat-label">Awareness</span></div>
+    <div class="stat-item"><span class="stat-number">🇧🇪</span><span class="stat-label">Origin</span></div>
+  </div>
+
+  <!-- FILMS -->
+  <div id="film-section">
+    <div class="section-title">— The Van Damme Vault —</div>
+    <div class="film-grid" id="film-grid"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div id="footer">
+    <div class="footer-text">JCVD AI — jcvdai.com — The Muscles from Brussels Search Engine</div>
+    <div class="footer-belt">
+      <span class="belt-flag" title="Belgium">🇧🇪</span>
+      <span class="belt-flag" title="Karate">🥋</span>
+      <span class="belt-flag" title="Kickboxing">🥊</span>
+      <span class="belt-flag" title="Hollywood">⭐</span>
+      <span class="belt-flag" title="Splits">🤸</span>
+    </div>
+    <div style="font-size:10px;color:#1e1e1e;margin-top:10px;font-family:'Oswald',sans-serif;letter-spacing:1px;">
+      NOT AFFILIATED WITH JEAN-CLAUDE VAN DAMME — TRIBUTE &amp; PARODY ONLY — JCVDAI.COM — MADE WITH 💛 AND MAXIMUM EFFORT
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- FILM LINK POPUP -->
+<div id="film-popup" onclick="if(event.target===this)closeFilmPopup()">
+  <div class="film-popup-box">
+    <button class="film-popup-close" onclick="closeFilmPopup()">✕</button>
+    <span class="film-popup-emoji" id="fp-emoji"></span>
+    <div class="film-popup-title" id="fp-title"></div>
+    <div class="film-popup-year" id="fp-year"></div>
+    <div class="film-popup-links" id="fp-links"></div>
+  </div>
+</div>
+
+<!-- RESULTS OVERLAY -->
+<div id="results-overlay">
+
+  <!-- Top bar -->
+  <div class="res-topbar">
+    <div class="res-logo" onclick="closeResults()">JCVD<em>AI</em></div>
+    <div class="res-searchbox">
+      <input type="text" id="results-input" placeholder="Search again..." onkeydown="if(event.key==='Enter'&&this.value.trim())showResults(this.value.trim())"/>
+      <button class="res-searchbox-btn" onclick="var v=document.getElementById('results-input').value.trim();if(v)showResults(v)">🔍</button>
+    </div>
+    <button id="sound-toggle" onclick="toggleSound()">🔇 Sound</button>
+    <button class="res-close-btn" onclick="closeResults()" title="Back to homepage">✕</button>
+  </div>
+
+  <!-- Tabs -->
+  <div class="res-tabs">
+    <span class="res-tab active">All</span>
+    <a class="res-tab" id="tab-images" href="#" target="_blank">Images</a>
+    <a class="res-tab" id="tab-videos" href="#" target="_blank">Videos</a>
+    <a class="res-tab" id="tab-news" href="#" target="_blank">News</a>
+    <span class="res-tab jcvd-tab">🥋 JCVD</span>
+  </div>
+
+  <!-- Content with side figures -->
+  <div class="res-content">
+
+    <!-- Left figure (kicks right, toward results) -->
+    <div class="edge-figure edge-left">
+      <svg viewBox="0 0 70 190" overflow="visible">
+        <defs>
+          <linearGradient id="eSkinL" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fde8c8"/><stop offset="100%" stop-color="#f5c99a"/>
+          </linearGradient>
+        </defs>
+        <g class="ef-body">
+          <!-- head -->
+          <circle cx="35" cy="18" r="13" fill="url(#eSkinL)" stroke="#d4b07a" stroke-width="1.5"/>
+          <!-- torso -->
+          <rect x="23" y="32" width="24" height="30" rx="5" fill="#CC0000"/>
+          <!-- shorts -->
+          <rect x="23" y="56" width="24" height="14" rx="3" fill="#8a0000"/>
+          <!-- back arm (static) -->
+          <line x1="25" y1="38" x2="11" y2="58" stroke="#f5c99a" stroke-width="7" stroke-linecap="round"/>
+          <!-- front arm punch toward center -->
+          <g id="eL-arm" class="ef-arm-punch" style="transform-origin:45px 38px;">
+            <line x1="45" y1="38" x2="59" y2="56" stroke="#f5c99a" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <!-- stance leg -->
+          <line x1="30" y1="70" x2="24" y2="105" stroke="#f5c99a" stroke-width="8" stroke-linecap="round"/>
+          <line x1="24" y1="105" x2="20" y2="125" stroke="#f5c99a" stroke-width="7" stroke-linecap="round"/>
+          <!-- kick leg toward center -->
+          <g id="eL-leg" class="ef-leg-kick" style="transform-origin:40px 70px;">
+            <line x1="40" y1="70" x2="54" y2="105" stroke="#f5c99a" stroke-width="8" stroke-linecap="round"/>
+            <line x1="54" y1="105" x2="62" y2="125" stroke="#f5c99a" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Main results column -->
+    <div class="res-main">
+      <div class="res-count" id="res-count-text"></div>
+
+      <!-- JCVD AI featured snippet -->
+      <div class="jcvd-snippet">
+        <div class="jcvd-snippet-header">
+          <div class="jcvd-snippet-icon">💬</div>
+          <div class="jcvd-snippet-label">JCVD AI — Belgian Intelligence</div>
+        </div>
+        <div class="jcvd-snippet-text" id="ai-answer-text"></div>
+        <div class="jcvd-snippet-source">
+          <span>🇧🇪</span>
+          <span>jcvdai.com — processed with maximum Belgian effort</span>
+        </div>
+        <div class="jcvd-snippet-google">
+          <a id="google-link-answer" href="#" target="_blank">🔍 Search Google for this →</a>
+        </div>
+      </div>
+
+      <!-- Results list -->
+      <div id="results-list"></div>
+
+      <!-- People also ask -->
+      <div class="paa-section" id="paa-section"></div>
+
+      <!-- See all on Google -->
+      <div style="text-align:center;margin-bottom:40px;">
+        <a id="google-link" href="#" target="_blank" class="see-google-btn">🔍 See full results on Google</a>
+      </div>
+
+      <div class="res-footer-note">
+        Powered by Belgian Muscle &nbsp;·&nbsp; <a href="/" style="color:#1a73e8;text-decoration:none;">jcvdai.com</a> &nbsp;·&nbsp; Results may contain excessive splits
+      </div>
+    </div>
+
+    <!-- Right figure (mirrored, kicks left toward results) -->
+    <div class="edge-figure edge-right">
+      <svg viewBox="0 0 70 190" overflow="visible" style="transform:scaleX(-1)">
+        <defs>
+          <linearGradient id="eSkinR" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fde8c8"/><stop offset="100%" stop-color="#f5c99a"/>
+          </linearGradient>
+        </defs>
+        <g class="ef-body">
+          <circle cx="35" cy="18" r="13" fill="url(#eSkinR)" stroke="#d4b07a" stroke-width="1.5"/>
+          <rect x="23" y="32" width="24" height="30" rx="5" fill="#CC0000"/>
+          <rect x="23" y="56" width="24" height="14" rx="3" fill="#8a0000"/>
+          <line x1="25" y1="38" x2="11" y2="58" stroke="#f5c99a" stroke-width="7" stroke-linecap="round"/>
+          <g id="eR-arm" class="ef-arm-punch" style="transform-origin:45px 38px;">
+            <line x1="45" y1="38" x2="59" y2="56" stroke="#f5c99a" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <line x1="30" y1="70" x2="24" y2="105" stroke="#f5c99a" stroke-width="8" stroke-linecap="round"/>
+          <line x1="24" y1="105" x2="20" y2="125" stroke="#f5c99a" stroke-width="7" stroke-linecap="round"/>
+          <g id="eR-leg" class="ef-leg-kick" style="transform-origin:40px 70px;">
+            <line x1="40" y1="70" x2="54" y2="105" stroke="#f5c99a" stroke-width="8" stroke-linecap="round"/>
+            <line x1="54" y1="105" x2="62" y2="125" stroke="#f5c99a" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  FRENCH EXCLAMATIONS — randomly shown on every action flash
+// ============================================================
+// ============================================================
+//  LANGUAGE EXCLAMATIONS — per language action-flash words
+// ============================================================
+const LANG_WORDS = {
+  en: [
+    '💥 HOLY SPLITS!', '🥋 TAKE THAT!', '⚡ MAXIMUM EFFORT!', '🦵 BOOM!',
+    '💪 MUSCLES!', '🔥 UNBELIEVABLE!', '⭐ IMPOSSIBLE!', '😤 COME ON!',
+    '🏆 BELGIQUE!', '🤯 AWARENESS!', '🎯 DIRECT HIT!', '🌪 ROUNDHOUSE!',
+    '🤸 THE SPLITS!', '👊 POW!', '🚀 FLYING KICK!', '🎬 SPECTACULAR!',
+    '🌟 FEEL THE POWER!', '💫 BAM!', '🦅 EAGLE KICK!', '🥊 KNOCKOUT!',
+    '😱 INCREDIBLE!', '🏋️ STRENGTH!', '🧀 BELGIAN POWER!', '🎭 LEGENDARY!',
+  ],
+  fr: [
+    '💥 SACRÉ BLEU!', '🥖 MON DIEU!', '😤 PUTAIN!', '🇧🇪 MERDE ALORS!',
+    "🥐 C'EST IMPOSSIBLE!", '⚡ BON SANG!', '🔥 DIABLE!', '💫 SAPRISTI!',
+    '🌪 MORBLEU!', '🎯 ZUT ALORS!', '🏆 BORDEL!', '💪 NOM DE DIEU!',
+    '🤸 PAR LE DIABLE!', '😱 SACRÉ TONNERRE!', '🥋 MILLE SABORDS!',
+    '🌙 TABERNAC!', '🍟 FICHTRE!', '⭐ SACREBLEU!', '🧀 OSTIE DE CÂLICE!',
+    '🎬 VENTRE SAINT GRIS!', '🦵 MON DIEU MON DIEU!', '🥊 CRISSE!',
+    '🏅 TONNERRE DE BREST!', '🌟 PALSAMBLEU!', '😤 CORBLEU!',
+    '🤯 SACRÉ NOM DE DIEU!', '🎪 QUE DIABLE!', '🥖 OH LÀ LÀ!',
+    '🇧🇪 BELGIQUE, PUTAIN!', '💥 MERDE DE MERDE!', '🦅 JAMBES DE FEUX!',
+    '🌊 SAINTE MÈRE!', '🏋️ PAR TOUS LES DIABLES!', '🎭 SACRÉ WAFFLES!',
+  ],
+  es: [
+    '💥 ¡DIOS MÍO!', '🥋 ¡COÑO!', '😤 ¡HOSTIA!', '🇪🇸 ¡JODER!',
+    "🥐 ¡IMPOSIBLE!", '⚡ ¡LECHE!', '🔥 ¡OSTIAS!', '💫 ¡MECACHIS!',
+    '🌪 ¡CARAMBA!', '🎯 ¡JOLINES!', '🏆 ¡MADRE MÍA!', '💪 ¡HOSTIA PTA!',
+    '🤸 ¡POR DIOS!', '😱 ¡QUÉ PATADA!', '🥋 ¡QUÉ NARICES!',
+    '🌙 ¡ME CAGO EN TODO!', '🍟 ¡MECAGÜEN!', '⭐ ¡INCREÍBLE!',
+    '🧀 ¡LA LECHE!', '🎭 ¡ÉPICO!', '🦵 ¡OLÉ!', '🥊 ¡BRUTAL!',
+    '🌟 ¡BESTIA!', '🤯 ¡BRUTAL TOTAL!',
+  ],
+  pt: [
+    '💥 MEU DEUS!', '🥋 CARALHO!', '😤 PORRA!', '🇧🇷 QUE MERDA!',
+    '🥐 IMPOSSÍVEL!', '⚡ CARAMBA!', '🔥 DIABO!', '💫 QUE RAIOS!',
+    '🌪 CACETE!', '🎯 INFERNO!', '🏆 MERDA!', '💪 NOME DE DEUS!',
+    '🤸 QUE DIABOS!', '😱 SANTA MERDA!', '🥋 QUE COISA!',
+    '🌙 NOSSA SENHORA!', '🍟 QUE É ISSO!', '⭐ INCRÍVEL!',
+    '🧀 QUE CHUTE LINDO!', '🎭 BELEZA, PORRA!', '🦵 OPA!',
+    '🥊 NOCAUTE!', '🌟 FENOMENAL!', '🤯 ABSURDO!',
+  ],
+  de: [
+    '💥 HEILIGER STROHSACK!', '🥋 VERDAMMT!', '😤 SCHEISSE!', '🇩🇪 MIST!',
+    '🥐 UNMÖGLICH!', '⚡ DONNERWETTER!', '🔥 ZUM TEUFEL!', '💫 HERRGOTT!',
+    '🌪 KRUZIFIX!', '🎯 MEINE GÜTE!', '🏆 GOTTVERDAMMT!', '💪 DONNERSCHLAG!',
+    '🤸 HIMMEL HERRGOTT!', '😱 WAS ZUM TEUFEL!', '🥋 TAUSEND TEUFEL!',
+    '🌙 SAKRAMENT!', '🍟 BLITZ!', '⭐ UNGLAUBLICH!',
+    '🧀 HEILIGE WURST!', '🎭 SCHLAGKRAFT!', '🦵 HEIA!',
+    '🥊 KO!', '🌟 FANTASTISCH!', '🤯 ZUM DONNERWETTER!',
+  ],
+  it: [
+    '💥 CAZZO!', '🥋 MADONNA!', '😤 PORCO DIO!', '🇮🇹 VAFFANCULO!',
+    '🥐 IMPOSSIBILE!', '⚡ PORCA MISERIA!', '🔥 ACCIDENTI!', '💫 PORCO CANE!',
+    '🌪 GESÙ CRISTO!', '🎯 CHE CAZZO!', '🏆 MINCHIA!', '💪 CACCHIO!',
+    '🤸 CASPITA!', '😱 SANTO CIELO!', '🥋 MANNAGGIA!',
+    '🌙 CORPO DEL DIAVOLO!', '🍟 ACCIPICCHIA!', '⭐ INCREDIBILE!',
+    '🧀 PORCA PUTTANA!', '🎭 MAMMA MIA!', '🦵 AIA!',
+    '🥊 GRANDIOSO!', '🌟 FANTASTICO!', '🤯 BESTIALE!',
+  ],
+  nl: [
+    '💥 VERDOMME!', '🥋 GODVERDOMME!', '😤 KLOOTZAK!', '🇳🇱 JEZUS MINA!',
+    '🥐 ONMOGELIJK!', '⚡ GODSAMME!', '🔥 POTVERDORIE!', '💫 TERING!',
+    '🌪 SODEMIETER!', '🎯 VERDRAAID!', '🏆 GODVER!', '💪 BLIKSEM!',
+    '🤸 POTVERDEKKIE!', '😱 DONDER OP!', '🥋 VERDUIVELD!',
+    '🌙 SAKKERLOOT!', '🍟 POTJANDORIE!', '⭐ ONGELOOFLIJK!',
+    '🧀 BELGISCHE WAFELS!', '🎭 HEMELTJELIEF!', '🦵 HUPPAKEE!',
+    '🥊 KNOCKOUT!', '🌟 GEWELDIG!', '🤯 FANTASTISCH!',
+  ],
+  ru: [
+    '💥 БЛЯДЬ!', '🥋 ТВОЮ МАТЬ!', '😤 ЧЁ ЗА ХРЕНЬ!', '🇷🇺 ЁЛЫ-ПАЛЫ!',
+    '🥐 НЕВОЗМОЖНО!', '⚡ ЁЖКИН КОТ!', '🔥 ЧЁРТ!', '💫 ВОТ ХРЕНЬ!',
+    '🌪 ЁЛКИ ПАЛКИ!', '🎯 МАТЬ ТВОЮ!', '🏆 БОЖЕ МОЙ!', '💪 ПИЗДЕЦ!',
+    '🤸 ЯДРЁНА ВОШЬ!', '😱 ДА ЛАД НА!', '🥋 БЛИН!',
+    '🌙 ТУДЫ ЕГО В КАЧЕЛЬ!', '🍟 НЕВЕРОЯТНО!', '⭐ ФАНТАСТИКА!',
+    '🧀 ЕДРЁНА МАТРЁНА!', '🎭 БРЮССЕЛЬ, БЛЯДЬ!', '🦵 ЭЙ!',
+    '🥊 НОКАУТ!', '🌟 ПОТРЯСАЮЩЕ!', '🤯 ОБАЛДЕТЬ!',
+  ],
+  ja: [
+    '💥 くそっ！', '🥋 なんてこった！', '😤 ちくしょう！', '🇯🇵 畜生！',
+    '🥐 ありえない！', '⚡ 信じられない！', '🔥 やばい！', '💫 マジか！',
+    '🌪 とんでもない！', '🎯 うわあ！', '🏆 すごい！', '💪 最高！',
+    '🤸 めちゃくちゃ！', '😱 バカヤロウ！', '🥋 信じられへん！',
+    '🌙 超ヤバい！', '🍟 なんじゃこりゃ！', '⭐ 驚異的！',
+    '🧀 ブリュッセル最高！', '🎭 伝説的！', '🦵 えいっ！',
+    '🥊 ノックアウト！', '🌟 圧倒的！', '🤯 信じられん！',
+  ],
+  th: [
+    '💥 โอโห!', '🥋 ไอ้เวร!', '😤 สัตว์!', '🇹🇭 แม่งเลย!',
+    '🥐 เป็นไปไม่ได้!', '⚡ มึงเอ้ย!', '🔥 อ้าว!', '💫 โอ้โห!',
+    '🌪 ตายแล้ว!', '🎯 อุ๊ตะ!', '🏆 พุทโธ่!', '💪 เฮ้ย!',
+    '🤸 ว้าว!', '😱 กรรม!', '🥋 เวรกรรม!',
+    '🌙 แป๋ว!', '🍟 ไม่น่าเชื่อ!', '⭐ สาธุ!',
+    '🧀 บรัสเซลส์!', '🎭 ตำนาน!', '🦵 ฮิยา!',
+    '🥊 น็อกเอาต์!', '🌟 สุดยอด!', '🤯 เหลือเชื่อ!',
+  ],
+};
+
+let ACTIVE_WORDS = LANG_WORDS.en;
+let ACTIVE_LANG = 'en';
+
+// ============================================================
+//  DATA
+// ============================================================
+const QUOTES = [
+  { text: "Every day on set is a gift. I choose to be positive.", attr: "JCVD" },
+  { text: "I'm not perfect, but I'm aware of it.", attr: "JCVD" },
+  { text: "The body is like a piano, and happiness is like music.", attr: "JCVD" },
+  { text: "When I was young I told my dad: I want to be a martial arts movie star. He laughed. I'm still waiting.", attr: "JCVD" },
+  { text: "Fighting is easy. Living is the hard part.", attr: "JCVD" },
+  { text: "I have the awareness, the wisdom — and the splits.", attr: "JCVD" },
+  { text: "Sometimes I sit quietly, watching life go by. Then I do the splits and everything makes sense.", attr: "JCVD, probably" },
+  { text: "Google is good. But can Google do the splits? We didn't think so.", attr: "JCVD AI — jcvdai.com" },
+  { text: "I'm not saying I'm better than the internet. I'm just more flexible.", attr: "JCVD AI" },
+  { text: "In Belgium, even the waffles have split personalities. I understand them.", attr: "JCVD AI" },
+  { text: "The Volvo truck ad. People said it was impossible. I said: have you tried stretching?", attr: "JCVD" },
+  { text: "Every search on jcvdai.com is powered by pure Belgian energy.", attr: "JCVD AI" },
+];
+
+const FILMS = [
+  { emoji: "🩸", title: "Bloodsport",        year: "1988", wiki: "https://en.wikipedia.org/wiki/Bloodsport_(film)",              imdb: "https://www.imdb.com/title/tt0094612/", yt: "https://www.youtube.com/results?search_query=Bloodsport+1988+Van+Damme" },
+  { emoji: "🦘", title: "Kickboxer",          year: "1989", wiki: "https://en.wikipedia.org/wiki/Kickboxer_(film)",               imdb: "https://www.imdb.com/title/tt0097647/", yt: "https://www.youtube.com/results?search_query=Kickboxer+1989+Van+Damme" },
+  { emoji: "🤖", title: "Cyborg",             year: "1989", wiki: "https://en.wikipedia.org/wiki/Cyborg_(1989_film)",             imdb: "https://www.imdb.com/title/tt0097138/", yt: "https://www.youtube.com/results?search_query=Cyborg+1989+Van+Damme" },
+  { emoji: "🦅", title: "Black Eagle",        year: "1988", wiki: "https://en.wikipedia.org/wiki/Black_Eagle_(film)",             imdb: "https://www.imdb.com/title/tt0094661/", yt: "https://www.youtube.com/results?search_query=Black+Eagle+1988+Van+Damme" },
+  { emoji: "🏅", title: "Lionheart",          year: "1990", wiki: "https://en.wikipedia.org/wiki/Lionheart_(1990_film)",          imdb: "https://www.imdb.com/title/tt0100083/", yt: "https://www.youtube.com/results?search_query=Lionheart+1990+Van+Damme" },
+  { emoji: "📜", title: "Death Warrant",      year: "1990", wiki: "https://en.wikipedia.org/wiki/Death_Warrant_(film)",           imdb: "https://www.imdb.com/title/tt0099493/", yt: "https://www.youtube.com/results?search_query=Death+Warrant+1990+Van+Damme" },
+  { emoji: "🌅", title: "Double Impact",      year: "1991", wiki: "https://en.wikipedia.org/wiki/Double_Impact",                  imdb: "https://www.imdb.com/title/tt0101765/", yt: "https://www.youtube.com/results?search_query=Double+Impact+1991+Van+Damme" },
+  { emoji: "💀", title: "Univ. Soldier",      year: "1992", wiki: "https://en.wikipedia.org/wiki/Universal_Soldier_(film)",       imdb: "https://www.imdb.com/title/tt0105554/", yt: "https://www.youtube.com/results?search_query=Universal+Soldier+1992+Van+Damme" },
+  { emoji: "🎯", title: "Hard Target",        year: "1993", wiki: "https://en.wikipedia.org/wiki/Hard_Target",                    imdb: "https://www.imdb.com/title/tt0107206/", yt: "https://www.youtube.com/results?search_query=Hard+Target+1993+Van+Damme" },
+  { emoji: "👊", title: "Street Fighter",     year: "1994", wiki: "https://en.wikipedia.org/wiki/Street_Fighter_(film)",          imdb: "https://www.imdb.com/title/tt0111301/", yt: "https://www.youtube.com/results?search_query=Street+Fighter+1994+Van+Damme" },
+  { emoji: "🕒", title: "Timecop",            year: "1994", wiki: "https://en.wikipedia.org/wiki/Timecop",                        imdb: "https://www.imdb.com/title/tt0111438/", yt: "https://www.youtube.com/results?search_query=Timecop+1994+Van+Damme" },
+  { emoji: "💣", title: "Sudden Death",       year: "1995", wiki: "https://en.wikipedia.org/wiki/Sudden_Death_(1995_film)",       imdb: "https://www.imdb.com/title/tt0114558/", yt: "https://www.youtube.com/results?search_query=Sudden+Death+1995+Van+Damme" },
+  { emoji: "⚔️",  title: "The Quest",          year: "1996", wiki: "https://en.wikipedia.org/wiki/The_Quest_(1996_film)",          imdb: "https://www.imdb.com/title/tt0117506/", yt: "https://www.youtube.com/results?search_query=The+Quest+1996+Van+Damme" },
+  { emoji: "💊", title: "Maximum Risk",       year: "1996", wiki: "https://en.wikipedia.org/wiki/Maximum_Risk",                   imdb: "https://www.imdb.com/title/tt0116996/", yt: "https://www.youtube.com/results?search_query=Maximum+Risk+1996+Van+Damme" },
+  { emoji: "🏀", title: "Double Team",        year: "1997", wiki: "https://en.wikipedia.org/wiki/Double_Team_(film)",             imdb: "https://www.imdb.com/title/tt0118929/", yt: "https://www.youtube.com/results?search_query=Double+Team+1997+Van+Damme+Rodman" },
+  { emoji: "💥", title: "Knock Off",          year: "1998", wiki: "https://en.wikipedia.org/wiki/Knock_Off_(film)",               imdb: "https://www.imdb.com/title/tt0120737/", yt: "https://www.youtube.com/results?search_query=Knock+Off+1998+Van+Damme" },
+  { emoji: "🏛️", title: "Legionnaire",        year: "1998", wiki: "https://en.wikipedia.org/wiki/Legionnaire_(film)",             imdb: "https://www.imdb.com/title/tt0120834/", yt: "https://www.youtube.com/results?search_query=Legionnaire+1998+Van+Damme" },
+  { emoji: "👥", title: "Replicant",          year: "2001", wiki: "https://en.wikipedia.org/wiki/Replicant_(film)",               imdb: "https://www.imdb.com/title/tt0283488/", yt: "https://www.youtube.com/results?search_query=Replicant+2001+Van+Damme" },
+  { emoji: "🔥", title: "In Hell",            year: "2003", wiki: "https://en.wikipedia.org/wiki/In_Hell_(film)",                 imdb: "https://www.imdb.com/title/tt0323808/", yt: "https://www.youtube.com/results?search_query=In+Hell+2003+Van+Damme" },
+  { emoji: "⏰", title: "Until Death",        year: "2007", wiki: "https://en.wikipedia.org/wiki/Until_Death_(film)",             imdb: "https://www.imdb.com/title/tt0499013/", yt: "https://www.youtube.com/results?search_query=Until+Death+2007+Van+Damme" },
+  { emoji: "🎬", title: "JCVD",              year: "2008", wiki: "https://en.wikipedia.org/wiki/JCVD_(film)",                   imdb: "https://www.imdb.com/title/tt0961218/", yt: "https://www.youtube.com/results?search_query=JCVD+2008+film" },
+  { emoji: "🔫", title: "Expendables 2",     year: "2012", wiki: "https://en.wikipedia.org/wiki/The_Expendables_2",              imdb: "https://www.imdb.com/title/tt1764651/", yt: "https://www.youtube.com/results?search_query=Expendables+2+Van+Damme" },
+  { emoji: "🌍", title: "Six Bullets",       year: "2012", wiki: "https://en.wikipedia.org/wiki/6_Bullets",                      imdb: "https://www.imdb.com/title/tt2042553/", yt: "https://www.youtube.com/results?search_query=6+Bullets+2012+Van+Damme" },
+  { emoji: "🌴", title: "Welcome to Jungle", year: "2013", wiki: "https://en.wikipedia.org/wiki/Welcome_to_the_Jungle_(2013_film)", imdb: "https://www.imdb.com/title/tt2456526/", yt: "https://www.youtube.com/results?search_query=Welcome+to+the+Jungle+2013+Van+Damme" },
+  { emoji: "🚛", title: "Volvo Splits",      year: "2013", wiki: "https://en.wikipedia.org/wiki/Epic_Split",                      imdb: null,                                    yt: "https://www.youtube.com/watch?v=M7FIvfx5J10" },
+];
+
+const JCVD_RESPONSES = {
+  default: [
+    "Ah, you ask me this? I have thought about this many times — usually while doing the splits at sunrise. The answer, my friend, is not in the search engine. It is within you. But also, I found it. Click the first link.",
+    "In Belgium, we have a saying: when you do not know the answer, do the splits. It clears the mind. For your question, I recommend research, reflection, and perhaps some cardio.",
+    "I once asked myself this same question. I was standing on two moving trucks. The wind answered me. The wind said: this is on Wikipedia.",
+    "My awareness tells me you seek information. My body says: time for splits. My mind says: click the second result.",
+    "You know, I have been asked many things in my life. On film sets, in Belgium, on top of trucks. This question — it is a good one. The answer requires both flexibility of mind AND body.",
+  ],
+  splits: [
+    "The splits. People ask: Jean-Claude, how? I say: first believe. Then stretch. Then go down. Very slowly. While Enya plays. This is the method.",
+    "The epic split between two Volvo trucks. They said impossible. I said: have you stretched today? No? That is your problem.",
+  ],
+  fight: [
+    "Fighting is not about anger. It is about precision. Like a search engine. You type the query. The query lands. Perfectly. Like a roundhouse kick to the face of ignorance.",
+    "My fights are like poetry. But with more punching. And occasionally, the splits.",
+  ],
+  belgium: [
+    "Belgium. Ah. My homeland. The waffles, the chocolate, the beer. Did you know Belgium has the highest density of chocolate shops per capita in the world? AND the highest density of JCVD? These facts are related.",
+    "Brussels. The Muscles from Brussels. Every morning I would wake up, look at the Grand Place, and do the splits. The tourists were confused but also inspired.",
+  ],
+};
+
+
+// ============================================================
+//  i18n — UI TRANSLATIONS PER LANGUAGE
+// ============================================================
+const TRANSLATIONS = {
+  en: {
+    logoSub: 'The Muscles from Brussels Search Engine',
+    tagline: '"The only search engine that does the splits" — Jean-Claude Van Damme, probably',
+    placeholder: { web:'Search the universe... with maximum effort', jcvd:'Ask JCVD anything... he has the awareness', films:'Search JCVD filmography...', wisdom:'Seek the wisdom of the Muscles from Brussels...' },
+    googleBadge: '100% of the internet &nbsp;·&nbsp; 0% of the splits',
+    homepageTitle: 'Make JCVD AI your homepage',
+    answerLabel: 'JCVD SPEAKS:',
+    tickerLabel: '— Transmission from Brussels —',
+    responses: {
+      default: [
+        "Ah, you ask me this? I have thought about this many times — usually while doing the splits at sunrise. The answer, my friend, is not in the search engine. It is within you. But also, I found it. Click the first link.",
+        "In Belgium, we have a saying: when you do not know the answer, do the splits. It clears the mind. For your question, I recommend research, reflection, and perhaps some cardio.",
+        "I once asked myself this same question. I was standing on two moving trucks. The wind answered me. The wind said: this is on Wikipedia.",
+        "My awareness tells me you seek information. My body says: time for splits. My mind says: click the second result.",
+        "You know, I have been asked many things in my life. On film sets, in Belgium, on top of trucks. This question — it is a good one. The answer requires both flexibility of mind AND body.",
+        "The internet is like my muscles — vast, powerful, and occasionally overloaded. Your answer is in there somewhere. I will find it with my awareness. Also, have you tried turning it off and on again? I learned this in Belgium.",
+        "When I was young, my father said: Jean-Claude, you must choose between the body and the mind. I did both. I also did the splits. Do not listen to your father unless he is very flexible.",
+        "People say you cannot know everything. These people have never done a proper backflip. The backflip clears the mind of all doubt and most memories.",
+        "I once met a philosopher who said: the map is not the territory. I said: the splits are both the map AND the territory. He cried. I did not understand why. Still do not.",
+        "Every question has three answers: yes, no, and the splits. Two of these are wrong. I will let you decide which two.",
+        "The ancient Greeks had wisdom. The ancient Belgians had waffles. Both are correct. Both are necessary. You cannot have one without the other, and yet somehow Greece has very few waffles. I think about this often.",
+        "Scientists say the human brain uses 20% of the body's energy. My body uses 80% for the legs. This is why I am smarter than scientists.",
+        "A wise man once told me: Jean-Claude, you will be famous. I said: I know. He said: how? I said: the splits. He said: of course. We were right. Both of us.",
+        "You ask me this question and I respect you for it. Most people ask me about the splits. You have chosen a different path. A wider path. Not as wide as the splits, but still admirable.",
+        "My body is a temple. My mind is also a temple. I have two temples. Most people have zero. This is why I am able to answer your question with such confidence.",
+        "They say knowledge is power. They also say power corrupts. Therefore, knowledge corrupts. This is why I prefer the splits. The splits cannot be corrupted. I have tried.",
+        "I trained for seven years before my first film. Seven years of pain, sweat, and Belgian chocolate. Now when someone asks me a question I answer it in seven seconds. Seven years for seven seconds. This is good math.",
+        "The secret to success? Simple. Wake up early. Do the splits. Eat a waffle. Do the splits again. Ask yourself: am I flexible? If yes: congratulations. If no: more splits.",
+        "Life is short. The splits are long. I choose long.",
+        "In Hollywood, they say write what you know. I know muscles. I know Belgium. I know trucks. I know the splits. These are the four pillars of my filmography. All thirty-seven films are about one of these things.",
+        "My philosophy: if in doubt, stretch it out. This applies to questions, muscles, waffle dough, and international film negotiations. I have used it for all four.",
+        "They say beauty is in the eye of the beholder. I say beauty is in the hamstring of the flexible. The beholder has not stretched enough.",
+        "I once meditated for sixteen hours without moving. Except for the splits. I did the splits every two hours. This is called active meditation. I invented it. You are welcome.",
+        "Google has two trillion searches a year. I have done the splits approximately forty thousand times. These numbers are related in ways that science cannot yet explain.",
+        "The universe is fourteen billion years old. I have been doing splits for forty-five years. We are more similar than you think.",
+        "My agent once said: Jean-Claude, you cannot play every character as a Belgian martial artist. I said: watch me. He watched. I played seventeen more Belgian martial artists. We do not speak anymore, but I respect him.",
+        "I read somewhere that octopuses have three hearts. I also have three hearts — one for muscles, one for Belgium, and one for the splits. Science does not know about the third one yet.",
+        "Failure is not the opposite of success. Failure is just success that has not done enough splits yet.",
+        "A search engine is only as powerful as the man behind it. I am behind this search engine. I am very powerful. I am also very flexible. These two things together make me the most powerful flexible man in search engine history.",
+        "Your question has been processed by seventeen layers of Belgian neural network, two roundhouse kicks of machine learning, and one full splits of deep insight. The answer is ready. It may surprise you.",
+        "Some people use AI for homework. Some people use it for recipes. I use it for enlightenment. The enlightenment says: click the first link. The second link is also fine. Avoid the fourth link.",
+        "They say the average person has 70,000 thoughts per day. I have 70,001. The extra one is always about the splits. Always.",
+        "Confucius said: it does not matter how slowly you go as long as you do not stop. I said: it also matters how low you go. Nobody disagreed. I was in full splits at the time.",
+        "I have been to thirty-seven countries. In every country, people ask me the same thing. I give them the same answer. The answer works in all thirty-seven countries. This is called universal wisdom. Also: the splits.",
+        "The first rule of the internet: do not believe everything you read. The second rule: click the first result. The third rule: I made up the first two rules but they feel correct.",
+        "People fear what they do not understand. What do they not understand? Me. What do I not understand? Taxes. We are all afraid, my friend. We are all afraid.",
+        "I asked ChatGPT the same question once. It gave me 400 words. I give you one word: yes. Also: stretching. That is two words. I am generous today.",
+        "My muscles have muscles. My awareness is aware of itself. My flexibility can flex. This is what happens when you train very hard and also eat a lot of waffles.",
+        "Sun Tzu said: know your enemy. I say: know your hamstrings. Sun Tzu did not have my hamstrings. This is why he only wrote one book.",
+        "Einstein said imagination is more important than knowledge. Einstein could not do the splits. I can do the splits. You decide who was right.",
+        "They say Rome was not built in a day. Brussels was not built in a day either. But the waffles were ready by morning. This is the Belgian work ethic.",
+        "I have read 400 books. I have watched 200 films. I have done the splits 40,000 times. Out of these three activities, only one has never let me down.",
+        "The key to happiness is simple: want what you have. Stretch what you've got. Eat what is Belgian. Kick what is necessary.",
+        "My doctor once told me my flexibility was medically unusual. I said: yes. He said: how? I said: discipline. He said: anything else? I said: waffles. He wrote that down.",
+        "There are two kinds of people in this world: those who have done the splits, and those who wish they had. Both groups can benefit from this search engine.",
+        "I do not know everything. Nobody knows everything. But I know more than most because I approach every problem from a very low angle. The splits angle. It gives perspective.",
+      ],
+      splits: [
+        "The splits. People ask: Jean-Claude, how? I say: first believe. Then stretch. Then go down. Very slowly. While Enya plays. This is the method.",
+        "The epic split between two Volvo trucks. They said impossible. I said: have you stretched today? No? That is your problem.",
+        "People ask me about the splits every day. Every single day. I do not mind. It is the correct thing to ask about.",
+        "The splits is not a trick. It is a lifestyle. A philosophy. A greeting. In Belgium, we say hello with a handshake. I say hello with the splits. Both are correct.",
+      ],
+      fight: [
+        "Fighting is not about anger. It is about precision. Like a search engine. You type the query. The query lands. Perfectly. Like a roundhouse kick to the face of ignorance.",
+        "My fights are like poetry. But with more punching. And occasionally, the splits.",
+        "The roundhouse kick is the question mark of martial arts. It asks: are you still standing? Usually the answer is no.",
+        "I was trained in full contact karate, kickboxing, and muay thai. I was also trained in how to look good while doing all of these things. The second training took longer.",
+      ],
+      belgium: [
+        "Belgium. Ah. My homeland. The waffles, the chocolate, the beer. Did you know Belgium has the highest density of chocolate shops per capita in the world? AND the highest density of JCVD? These facts are related.",
+        "Brussels. The Muscles from Brussels. Every morning I would wake up, look at the Grand Place, and do the splits. The tourists were confused but also inspired.",
+        "People underestimate Belgium. They think: small country, flat, lots of bureaucracy. I say: yes to all three. But also: waffles, chocolate, Jean-Claude Van Damme. The positives outweigh the bureaucracy.",
+        "I am Belgian. This is important. Belgium gave the world waffles, chocolate, the saxophone, and me. In that order of importance. I accept this ranking.",
+      ],
+    },
+  },
+  fr: {
+    logoSub: 'Le Moteur de Recherche des Muscles de Bruxelles',
+    tagline: '"Le seul moteur de recherche qui fait le grand écart" — Jean-Claude Van Damme, probablement',
+    placeholder: { web:'Cherchez l\'univers... avec un effort maximal', jcvd:'Demandez à JCVD... il a la conscience', films:'Cherchez la filmographie de JCVD...', wisdom:'Cherchez la sagesse des Muscles de Bruxelles...' },
+    googleBadge: '100% d\'Internet &nbsp;·&nbsp; 0% de grand écart',
+    homepageTitle: 'Faites de JCVD AI votre page d\'accueil',
+    answerLabel: 'JCVD PARLE :',
+    tickerLabel: '— Transmission de Bruxelles —',
+    responses: {
+      default: [
+        "Ah, vous me demandez ça? J'ai réfléchi à cette question bien des fois — surtout en faisant le grand écart au lever du soleil. La réponse, mon ami, n'est pas dans le moteur de recherche. Elle est en vous. Mais je l'ai quand même trouvée. Cliquez sur le premier lien.",
+        "En Belgique, on a un dicton : quand tu ne connais pas la réponse, fais le grand écart. Ça éclaircit l'esprit. Pour votre question, je recommande la recherche, la réflexion, et peut-être un peu de cardio.",
+        "Je me suis posé cette même question. J'étais debout sur deux camions en mouvement. Le vent m'a répondu. Le vent a dit : c'est sur Wikipédia.",
+        "Ma conscience me dit que vous cherchez des informations. Mon corps dit : l'heure du grand écart. Mon esprit dit : cliquez sur le deuxième résultat.",
+      ],
+      splits: [
+        "Le grand écart. Les gens demandent : Jean-Claude, comment? Je dis : croyez d'abord. Ensuite, étirez-vous. Ensuite, descendez. Très lentement. Pendant qu'Enya joue. C'est la méthode.",
+        "Le grand écart épique sur deux camions Volvo. Ils ont dit impossible. J'ai dit : vous êtes-vous étirés aujourd'hui? Non? C'est votre problème.",
+      ],
+      fight: [
+        "Se battre n'est pas une question de colère. C'est une question de précision. Comme un moteur de recherche. Vous tapez la requête. La requête atterrit. Parfaitement. Comme un coup de pied circulaire au visage de l'ignorance.",
+        "Mes combats sont comme de la poésie. Mais avec plus de coups de poing. Et parfois, le grand écart.",
+      ],
+      belgium: [
+        "La Belgique. Ah. Ma patrie. Les gaufres, le chocolat, la bière. Saviez-vous que la Belgique a la plus haute densité de chocolateries par habitant dans le monde? ET la plus haute densité de JCVD? Ces faits sont liés.",
+        "Bruxelles. Les Muscles de Bruxelles. Chaque matin je me levais, je regardais la Grand-Place, et je faisais le grand écart. Les touristes étaient confus mais aussi inspirés.",
+      ],
+    },
+  },
+  es: {
+    logoSub: 'El Motor de Búsqueda de los Músculos de Bruselas',
+    tagline: '"El único motor de búsqueda que hace el spagat" — Jean-Claude Van Damme, probablemente',
+    placeholder: { web:'Busca el universo... con el máximo esfuerzo', jcvd:'Pregunta a JCVD... él tiene la conciencia', films:'Busca la filmografía de JCVD...', wisdom:'Busca la sabiduría de los Músculos de Bruselas...' },
+    googleBadge: '100% de internet &nbsp;·&nbsp; 0% de espagat',
+    homepageTitle: 'Haz de JCVD AI tu página de inicio',
+    answerLabel: 'JCVD HABLA:',
+    tickerLabel: '— Transmisión desde Bruselas —',
+    responses: {
+      default: [
+        "Ah, ¿me preguntas esto? He pensado en ello muchas veces — normalmente haciendo el spagat al amanecer. La respuesta, mi amigo, no está en el buscador. Está dentro de ti. Pero también la encontré. Haz clic en el primer enlace.",
+        "En Bélgica tenemos un dicho: cuando no sabes la respuesta, haz el spagat. Despeja la mente. Para tu pregunta, recomiendo investigación, reflexión y tal vez algo de cardio.",
+        "Me hice esta misma pregunta una vez. Estaba de pie sobre dos camiones en movimiento. El viento me respondió. El viento dijo: está en Wikipedia.",
+        "Mi conciencia me dice que buscas información. Mi cuerpo dice: hora del spagat. Mi mente dice: haz clic en el segundo resultado.",
+      ],
+      splits: [
+        "El spagat. La gente pregunta: Jean-Claude, ¿cómo? Digo: primero cree. Luego estírate. Luego baja. Muy despacio. Mientras suena Enya. Ese es el método.",
+        "El spagat épico entre dos camiones Volvo. Dijeron imposible. Yo dije: ¿has estirado hoy? ¿No? Ese es tu problema.",
+      ],
+      fight: [
+        "Pelear no es sobre ira. Es sobre precisión. Como un buscador. Escribes la consulta. La consulta aterriza. Perfectamente. Como una patada giratoria en la cara de la ignorancia.",
+        "Mis peleas son como poesía. Pero con más golpes. Y ocasionalmente, el spagat.",
+      ],
+      belgium: [
+        "Bélgica. Ah. Mi patria. Los gofres, el chocolate, la cerveza. ¿Sabías que Bélgica tiene la mayor densidad de tiendas de chocolate per cápita del mundo? ¿Y la mayor densidad de JCVD? Estos hechos están relacionados.",
+        "Bruselas. Los Músculos de Bruselas. Cada mañana me levantaba, miraba la Grand Place y hacía el spagat. Los turistas estaban confundidos pero también inspirados.",
+      ],
+    },
+  },
+  pt: {
+    logoSub: 'O Motor de Busca dos Músculos de Bruxelas',
+    tagline: '"O único motor de busca que faz o spagat" — Jean-Claude Van Damme, provavelmente',
+    placeholder: { web:'Busque o universo... com o máximo esforço', jcvd:'Pergunte ao JCVD... ele tem a consciência', films:'Busque a filmografia do JCVD...', wisdom:'Busque a sabedoria dos Músculos de Bruxelas...' },
+    googleBadge: '100% da internet &nbsp;·&nbsp; 0% de spagat',
+    homepageTitle: 'Faça do JCVD AI sua página inicial',
+    answerLabel: 'JCVD FALA:',
+    tickerLabel: '— Transmissão de Bruxelas —',
+    responses: {
+      default: [
+        "Ah, você me pergunta isso? Pensei nisso muitas vezes — geralmente fazendo o spagat ao amanhecer. A resposta, meu amigo, não está no motor de busca. Está dentro de você. Mas também encontrei. Clique no primeiro link.",
+        "Na Bélgica temos um ditado: quando não sabe a resposta, faça o spagat. Limpa a mente. Para a sua pergunta, recomendo pesquisa, reflexão e talvez um pouco de cardio.",
+        "Me fiz essa mesma pergunta uma vez. Estava em cima de dois caminhões em movimento. O vento me respondeu. O vento disse: está na Wikipédia.",
+        "Minha consciência me diz que você busca informação. Meu corpo diz: hora do spagat. Minha mente diz: clique no segundo resultado.",
+      ],
+      splits: [
+        "O spagat. As pessoas perguntam: Jean-Claude, como? Digo: primeiro acredite. Depois alongue. Depois desça. Bem devagar. Enquanto Enya toca. Esse é o método.",
+        "O spagat épico entre dois caminhões Volvo. Disseram impossível. Eu disse: você já alongou hoje? Não? Esse é o seu problema.",
+      ],
+      fight: [
+        "Lutar não é sobre raiva. É sobre precisão. Como um motor de busca. Você digita a consulta. A consulta pousa. Perfeitamente. Como um chute giratório na cara da ignorância.",
+        "Minhas lutas são como poesia. Mas com mais socos. E ocasionalmente, o spagat.",
+      ],
+      belgium: [
+        "Bélgica. Ah. Minha pátria. Os waffles, o chocolate, a cerveja. Sabia que a Bélgica tem a maior densidade de lojas de chocolate per capita do mundo? E a maior densidade de JCVD? Esses fatos estão relacionados.",
+        "Bruxelas. Os Músculos de Bruxelas. Toda manhã eu acordava, olhava para a Grand Place e fazia o spagat. Os turistas ficavam confusos mas também inspirados.",
+      ],
+    },
+  },
+  de: {
+    logoSub: 'Die Suchmaschine der Muskeln aus Brüssel',
+    tagline: '"Die einzige Suchmaschine, die den Spagat macht" — Jean-Claude Van Damme, wahrscheinlich',
+    placeholder: { web:'Durchsuche das Universum... mit maximalem Einsatz', jcvd:'Frag JCVD... er hat das Bewusstsein', films:'Durchsuche JCVDs Filmografie...', wisdom:'Suche die Weisheit der Muskeln aus Brüssel...' },
+    googleBadge: '100% des Internets &nbsp;·&nbsp; 0% Spagat',
+    homepageTitle: 'Mach JCVD AI zu deiner Startseite',
+    answerLabel: 'JCVD SPRICHT:',
+    tickerLabel: '— Übertragung aus Brüssel —',
+    responses: {
+      default: [
+        "Ah, du fragst mich das? Darüber habe ich viele Male nachgedacht — normalerweise beim Spagat bei Sonnenaufgang. Die Antwort, mein Freund, liegt nicht in der Suchmaschine. Sie liegt in dir. Aber ich habe sie auch gefunden. Klick auf den ersten Link.",
+        "In Belgien sagen wir: Wenn du die Antwort nicht kennst, mach den Spagat. Das klärt den Geist. Für deine Frage empfehle ich Recherche, Reflexion und vielleicht etwas Cardio.",
+        "Ich habe mir diese Frage einmal selbst gestellt. Ich stand auf zwei fahrenden LKWs. Der Wind antwortete mir. Der Wind sagte: Das steht auf Wikipedia.",
+        "Mein Bewusstsein sagt mir, dass du Informationen suchst. Mein Körper sagt: Zeit für den Spagat. Mein Geist sagt: Klick auf das zweite Ergebnis.",
+      ],
+      splits: [
+        "Der Spagat. Die Leute fragen: Jean-Claude, wie? Ich sage: erst glauben. Dann dehnen. Dann runter. Ganz langsam. Während Enya spielt. Das ist die Methode.",
+        "Der epische Spagat zwischen zwei Volvo-LKWs. Sie sagten unmöglich. Ich sagte: Hast du dich heute gedehnt? Nein? Das ist dein Problem.",
+      ],
+      fight: [
+        "Kämpfen ist keine Frage der Wut. Es geht um Präzision. Wie eine Suchmaschine. Du tippst die Anfrage. Die Anfrage landet. Perfekt. Wie ein Roundhouse-Kick ins Gesicht der Unwissenheit.",
+        "Meine Kämpfe sind wie Poesie. Aber mit mehr Schlägen. Und gelegentlich dem Spagat.",
+      ],
+      belgium: [
+        "Belgien. Ah. Meine Heimat. Die Waffeln, die Schokolade, das Bier. Wusstest du, dass Belgien die höchste Dichte an Schokoladengeschäften pro Kopf der Bevölkerung der Welt hat? UND die höchste JCVD-Dichte? Diese Fakten hängen zusammen.",
+        "Brüssel. Die Muskeln aus Brüssel. Jeden Morgen stand ich auf, schaute auf den Großen Markt und machte den Spagat. Die Touristen waren verwirrt, aber auch inspiriert.",
+      ],
+    },
+  },
+  it: {
+    logoSub: 'Il Motore di Ricerca dei Muscoli di Bruxelles',
+    tagline: '"L\'unico motore di ricerca che fa la spaccata" — Jean-Claude Van Damme, probabilmente',
+    placeholder: { web:'Cerca nell\'universo... con il massimo sforzo', jcvd:'Chiedi a JCVD... ha la consapevolezza', films:'Cerca la filmografia di JCVD...', wisdom:'Cerca la saggezza dei Muscoli di Bruxelles...' },
+    googleBadge: '100% di internet &nbsp;·&nbsp; 0% di spaccata',
+    homepageTitle: 'Fai di JCVD AI la tua homepage',
+    answerLabel: 'JCVD PARLA:',
+    tickerLabel: '— Trasmissione da Bruxelles —',
+    responses: {
+      default: [
+        "Ah, mi chiedi questo? Ci ho pensato molte volte — di solito facendo la spaccata all'alba. La risposta, amico mio, non è nel motore di ricerca. È dentro di te. Ma l'ho trovata anch'io. Clicca sul primo link.",
+        "In Belgio abbiamo un detto: quando non conosci la risposta, fai la spaccata. Schiarisce la mente. Per la tua domanda, raccomando ricerca, riflessione e forse un po' di cardio.",
+        "Mi sono posto questa stessa domanda una volta. Ero in piedi su due camion in movimento. Il vento mi ha risposto. Il vento ha detto: è su Wikipedia.",
+        "La mia consapevolezza mi dice che cerchi informazioni. Il mio corpo dice: è ora della spaccata. La mia mente dice: clicca sul secondo risultato.",
+      ],
+      splits: [
+        "La spaccata. Le persone chiedono: Jean-Claude, come? Dico: prima credi. Poi allunga. Poi scendi. Molto lentamente. Mentre suona Enya. Questo è il metodo.",
+        "La spaccata epica tra due camion Volvo. Hanno detto impossibile. Ho detto: hai fatto stretching oggi? No? Questo è il tuo problema.",
+      ],
+      fight: [
+        "Combattere non riguarda la rabbia. Riguarda la precisione. Come un motore di ricerca. Digiti la query. La query atterra. Perfettamente. Come un calcio rotante in faccia all'ignoranza.",
+        "I miei combattimenti sono come poesia. Ma con più pugni. E occasionalmente, la spaccata.",
+      ],
+      belgium: [
+        "Belgio. Ah. La mia patria. I waffle, il cioccolato, la birra. Sapevi che il Belgio ha la più alta densità di negozi di cioccolato pro capite al mondo? E la più alta densità di JCVD? Questi fatti sono correlati.",
+        "Bruxelles. I Muscoli di Bruxelles. Ogni mattina mi svegliavo, guardavo la Grand Place e facevo la spaccata. I turisti erano confusi ma anche ispirati.",
+      ],
+    },
+  },
+  nl: {
+    logoSub: 'De Zoekmachine van de Spieren uit Brussel',
+    tagline: '"De enige zoekmachine die de spagaat doet" — Jean-Claude Van Damme, waarschijnlijk',
+    placeholder: { web:'Doorzoek het universum... met maximale inzet', jcvd:'Vraag het aan JCVD... hij heeft het bewustzijn', films:'Zoek JCVDs filmografie...', wisdom:'Zoek de wijsheid van de Spieren uit Brussel...' },
+    googleBadge: '100% van het internet &nbsp;·&nbsp; 0% spagaat',
+    homepageTitle: 'Maak JCVD AI je startpagina',
+    answerLabel: 'JCVD SPREEKT:',
+    tickerLabel: '— Uitzending vanuit Brussel —',
+    responses: {
+      default: [
+        "Ah, vraag je me dit? Ik heb hier vele malen over nagedacht — gewoonlijk terwijl ik bij zonsopgang de spagaat doe. Het antwoord, mijn vriend, zit niet in de zoekmachine. Het zit in jou. Maar ik heb het ook gevonden. Klik op de eerste link.",
+        "In België zeggen we: als je het antwoord niet weet, doe de spagaat. Dat klaart de geest. Voor jouw vraag raad ik onderzoek, reflectie en misschien wat cardio aan.",
+        "Ik heb mezelf deze vraag ooit gesteld. Ik stond op twee rijdende vrachtwagens. De wind antwoordde mij. De wind zei: het staat op Wikipedia.",
+        "Mijn bewustzijn zegt me dat je informatie zoekt. Mijn lichaam zegt: tijd voor de spagaat. Mijn geest zegt: klik op het tweede resultaat.",
+      ],
+      splits: [
+        "De spagaat. Mensen vragen: Jean-Claude, hoe? Ik zeg: geloof eerst. Dan strekken. Dan naar beneden. Heel langzaam. Terwijl Enya speelt. Dit is de methode.",
+        "De epische spagaat tussen twee Volvo-vrachtwagens. Ze zeiden onmogelijk. Ik zei: heb je vandaag gestretcht? Nee? Dat is jouw probleem.",
+      ],
+      fight: [
+        "Vechten gaat niet over woede. Het gaat over precisie. Zoals een zoekmachine. Je typt de zoekopdracht. De zoekopdracht landt. Perfect. Zoals een draaischop in het gezicht van onwetendheid.",
+        "Mijn gevechten zijn als poëzie. Maar met meer slagen. En af en toe de spagaat.",
+      ],
+      belgium: [
+        "België. Ah. Mijn thuisland. De wafels, de chocolade, het bier. Wist je dat België de hoogste dichtheid aan chocoladewinkels per capita ter wereld heeft? EN de hoogste JCVD-dichtheid? Deze feiten hangen samen.",
+        "Brussel. De Spieren uit Brussel. Elke ochtend stond ik op, keek naar de Grote Markt en deed de spagaat. De toeristen waren verward maar ook geïnspireerd.",
+      ],
+    },
+  },
+  ru: {
+    logoSub: 'Поисковик Мышц из Брюсселя',
+    tagline: '"Единственный поисковик, который делает шпагат" — Жан-Клод Ван Дамм, наверное',
+    placeholder: { web:'Искать вселенную... с максимальным усилием', jcvd:'Спроси ЖКВД... у него есть осознанность', films:'Ищи фильмографию ЖКВД...', wisdom:'Ищи мудрость Мышц из Брюсселя...' },
+    googleBadge: '100% интернета &nbsp;·&nbsp; 0% шпагата',
+    homepageTitle: 'Сделай JCVD AI своей домашней страницей',
+    answerLabel: 'ЖКВД ГОВОРИТ:',
+    tickerLabel: '— Трансляция из Брюсселя —',
+    responses: {
+      default: [
+        "Ах, ты меня об этом спрашиваешь? Я думал об этом много раз — обычно делая шпагат на рассвете. Ответ, друг мой, не в поисковике. Он внутри тебя. Но я его тоже нашёл. Кликни на первую ссылку.",
+        "В Бельгии у нас есть поговорка: когда не знаешь ответа — сделай шпагат. Это прочищает голову. На твой вопрос я рекомендую исследования, размышления и, возможно, немного кардио.",
+        "Я однажды задал себе этот же вопрос. Я стоял на двух движущихся грузовиках. Ветер ответил мне. Ветер сказал: это есть в Википедии.",
+        "Моя осознанность говорит мне, что ты ищешь информацию. Моё тело говорит: время шпагата. Мой разум говорит: нажми на второй результат.",
+      ],
+      splits: [
+        "Шпагат. Люди спрашивают: Жан-Клод, как? Я говорю: сначала верь. Потом тянись. Потом опускайся. Очень медленно. Пока играет Энья. Вот метод.",
+        "Эпический шпагат между двумя грузовиками Volvo. Говорили невозможно. Я сказал: ты сегодня тянулся? Нет? Вот твоя проблема.",
+      ],
+      fight: [
+        "Драка — это не про злость. Это про точность. Как поисковик. Ты вводишь запрос. Запрос приземляется. Идеально. Как удар с разворота в лицо невежеству.",
+        "Мои бои как поэзия. Но с большим количеством ударов. И иногда шпагатом.",
+      ],
+      belgium: [
+        "Бельгия. Ах. Моя родина. Вафли, шоколад, пиво. Знал ли ты, что в Бельгии наибольшая плотность шоколадных магазинов на душу населения в мире? И наибольшая плотность ЖКВД? Эти факты связаны.",
+        "Брюссель. Мышцы из Брюсселя. Каждое утро я просыпался, смотрел на Гран-Плас и делал шпагат. Туристы были в замешательстве, но тоже вдохновились.",
+      ],
+    },
+  },
+  ja: {
+    logoSub: 'ブリュッセルの筋肉が贈る検索エンジン',
+    tagline: '「開脚ができる唯一の検索エンジン」— ジャン＝クロード・ヴァン・ダム、たぶん',
+    placeholder: { web:'宇宙を検索…最大の努力で', jcvd:'JCVDに何でも聞いて…彼は意識がある', films:'JCVDのフィルモグラフィーを検索…', wisdom:'ブリュッセルの筋肉の知恵を求めて…' },
+    googleBadge: 'インターネットの100% &nbsp;·&nbsp; 開脚の0%',
+    homepageTitle: 'JCVD AIをホームページに設定する',
+    answerLabel: 'JCVDが語る：',
+    tickerLabel: '— ブリュッセルからの伝言 —',
+    responses: {
+      default: [
+        "ああ、それを私に聞くのか？日の出に開脚しながら何度も考えたよ。答えは、友よ、検索エンジンの中にあるんじゃない。君の中にある。でも私も見つけた。最初のリンクをクリックしてくれ。",
+        "ベルギーでは言う：答えを知らないときは開脚せよ。頭がすっきりする。君の質問には、調査と熟考、そしておそらく少し有酸素運動を勧める。",
+        "自分でも同じ質問をしたことがある。二台の動くトラックの上に立っていた。風が答えてくれた。風は言った：Wikipediaにある。",
+        "私の意識は、君が情報を求めていると教えてくれる。私の体は：開脚の時間だと言う。私の心は：2番目の結果をクリックせよと言う。",
+      ],
+      splits: [
+        "開脚。みんな聞く：ジャン＝クロード、どうやって？私は言う：まず信じること。次に伸ばすこと。そして降りていくこと。ゆっくりと。エンヤを聴きながら。それが方法だ。",
+        "二台のボルボトラックをまたぐ壮大な開脚。不可能と言われた。私は言った：今日ストレッチしたか？してない？それが君の問題だ。",
+      ],
+      fight: [
+        "戦いは怒りじゃない。精度だ。検索エンジンのように。クエリを入力する。クエリが着地する。完璧に。無知の顔へのラウンドハウスキックのように。",
+        "私の戦いは詩のようだ。でも殴打がもっと多い。そして時々、開脚。",
+      ],
+      belgium: [
+        "ベルギー。ああ。私の故郷。ワッフル、チョコレート、ビール。ベルギーが世界で一人当たりのチョコレート店の密度が最も高いことを知っているか？そしてJCVDの密度も最も高い？これらの事実は関連している。",
+        "ブリュッセル。ブリュッセルの筋肉。毎朝起きて、グラン・プラスを眺めて、開脚した。観光客は混乱していたが、やはり刺激を受けていた。",
+      ],
+    },
+  },
+  th: {
+    logoSub: 'เครื่องมือค้นหาจากกล้ามเนื้อแห่งบรัสเซลส์',
+    tagline: '"เครื่องมือค้นหาเดียวที่แยกขาได้" — ฌ็อง-โคลด ฟาน ดัมม์ น่าจะพูด',
+    placeholder: { web:'ค้นหาจักรวาล...ด้วยความพยายามสูงสุด', jcvd:'ถาม JCVD...เขามีสติ', films:'ค้นหาผลงานภาพยนตร์ของ JCVD...', wisdom:'ค้นหาปัญญาจากกล้ามเนื้อแห่งบรัสเซลส์...' },
+    googleBadge: '100% ของอินเทอร์เน็ต &nbsp;·&nbsp; 0% การแยกขา',
+    homepageTitle: 'ตั้ง JCVD AI เป็นหน้าแรกของคุณ',
+    answerLabel: 'JCVD พูดว่า:',
+    tickerLabel: '— สัญญาณจากบรัสเซลส์ —',
+    responses: {
+      default: [
+        "อ้อ แกถามฉันเรื่องนี้เหรอ? ฉันคิดเรื่องนี้หลายครั้งแล้ว — มักจะคิดตอนแยกขาตอนพระอาทิตย์ขึ้น คำตอบ เพื่อน ไม่ได้อยู่ในเครื่องมือค้นหา มันอยู่ในตัวแก แต่ฉันก็เจอแล้ว คลิกลิงก์แรก",
+        "ในเบลเยียมเรามีคำพูดว่า: เมื่อไม่รู้คำตอบ ให้แยกขา มันทำให้สมองโล่ง สำหรับคำถามของแก ฉันแนะนำการค้นคว้า การไตร่ตรอง และบางทีก็คาร์ดิโอสักหน่อย",
+        "ฉันเคยถามตัวเองคำถามเดียวกันนี้ ฉันยืนอยู่บนรถบรรทุกสองคันที่กำลังวิ่งอยู่ ลมตอบฉัน ลมบอกว่า: มีอยู่ใน Wikipedia",
+        "สติของฉันบอกว่าแกกำลังหาข้อมูล ร่างกายฉันบอกว่า: ถึงเวลาแยกขาแล้ว จิตใจฉันบอกว่า: คลิกผลลัพธ์ที่สอง",
+      ],
+      splits: [
+        "การแยกขา ผู้คนถามว่า: ฌ็อง-โคลด ทำอย่างไร? ฉันบอกว่า: ก่อนอื่นเชื่อ แล้วก็ยืด แล้วก็ลง ช้าๆ ขณะที่ Enya เล่น นี่คือวิธีการ",
+        "การแยกขาแบบมหากาพย์ระหว่างรถบรรทุก Volvo สองคัน พวกเขาบอกว่าเป็นไปไม่ได้ ฉันบอกว่า: วันนี้แกยืดเส้นหรือยัง? ยัง? นั่นแหละปัญหาของแก",
+      ],
+      fight: [
+        "การต่อสู้ไม่ใช่เรื่องของความโกรธ แต่เป็นเรื่องของความแม่นยำ เหมือนเครื่องมือค้นหา แกพิมพ์คำค้นหา คำค้นหาลงจอด อย่างสมบูรณ์แบบ เหมือนเตะหมุนตัวเข้าหน้าของความโง่เขลา",
+        "การต่อสู้ของฉันเหมือนบทกวี แต่มีการต่อย มากกว่า และบางครั้งก็แยกขา",
+      ],
+      belgium: [
+        "เบลเยียม อ้อ มาตุภูมิของฉัน วาฟเฟิล ช็อกโกแลต เบียร์ รู้ไหมว่าเบลเยียมมีความหนาแน่นของร้านช็อกโกแลตต่อหัวประชากรสูงที่สุดในโลก? และมี JCVD หนาแน่นที่สุดด้วย? ข้อเท็จจริงเหล่านี้สัมพันธ์กัน",
+        "บรัสเซลส์ กล้ามเนื้อจากบรัสเซลส์ ทุกเช้าฉันตื่นขึ้น มองดู Grand Place แล้วแยกขา นักท่องเที่ยวงงแต่ก็ได้แรงบันดาลใจ",
+      ],
+    },
+  },
+};
+
+// ============================================================
+//  SET LANGUAGE
+// ============================================================
+function setLanguage(code) {
+  ACTIVE_LANG = code;
+  ACTIVE_WORDS = LANG_WORDS[code] || LANG_WORDS.en;
+  const T = TRANSLATIONS[code] || TRANSLATIONS.en;
+
+  // Update flag buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.getAttribute('onclick').includes(`'${code}'`)) btn.classList.add('active');
+  });
+
+  // Update static UI text
+  const logoSub = document.getElementById('logo-sub');
+  if (logoSub) logoSub.textContent = T.logoSub;
+
+  const tagline = document.getElementById('tagline');
+  if (tagline) tagline.innerHTML = `"${T.tagline}" &nbsp;·&nbsp; jcvdai.com`;
+
+  const googleBadge = document.getElementById('google-badge-text');
+  if (googleBadge) googleBadge.innerHTML = T.googleBadge;
+
+  const homepageTitle = document.getElementById('homepage-title');
+  if (homepageTitle) homepageTitle.textContent = T.homepageTitle;
+
+  const answerAvatar = document.getElementById('answer-avatar');
+  if (answerAvatar) answerAvatar.textContent = T.answerLabel;
+
+  const quoteLabel = document.getElementById('quote-label');
+  if (quoteLabel) quoteLabel.textContent = T.tickerLabel;
+
+  const inp = document.getElementById('search-input');
+  if (inp) inp.placeholder = T.placeholder.web;
+
+  // Store preference
+  try { localStorage.setItem('jcvd-lang', code); } catch(e) {}
+}
+
+// ============================================================
+//  STANCE DEFINITIONS — each has: word, speechBubble, animate()
+// ============================================================
+const STANCES = [
+  {
+    name: 'high-kick',
+    word: '⚡ HYAAH!',
+    bubble: '🦵 HIGH KICK!',
+    animate() {
+      setAnim('leg-R', 'high-kick 0.7s ease-out forwards', '57px 100px');
+    }
+  },
+  {
+    name: 'roundhouse',
+    word: '🌀 SACRÉ BLEU!',
+    bubble: '🌀 ROUNDHOUSE!',
+    animate() {
+      setAnim('fig-full', 'roundhouse-spin 0.9s ease-in-out forwards', '50px 110px');
+    }
+  },
+  {
+    name: 'splits',
+    word: "🤸 C'EST MAGNIFIQUE!",
+    bubble: '🤸 THE SPLITS!!',
+    animate() {
+      const ease = '1s cubic-bezier(0.25,0.46,0.45,0.94) forwards';
+      // Left leg rotates left from its hip joint (top-centre of the leg rect)
+      setAnim('leg-L', `splits-leg-L ${ease}`, '42px 98px');
+      // Right leg rotates right from its hip joint
+      setAnim('leg-R', `splits-leg-R ${ease}`, '58px 98px');
+      // Whole figure sinks as hips drop
+      setAnim('fig-full', `splits-body-sink ${ease}`, '50px 110px');
+    }
+  },
+  {
+    name: 'vertical-split',
+    word: '🦵 OHHH MON DIEU!',
+    bubble: '🦵 VERTICAL SPLIT!',
+    animate() {
+      setAnim('leg-R', 'vert-split 0.8s ease-out forwards', '57px 100px');
+      setAnim('arm-L', 'flex-arm-left 0.5s ease-out forwards', '37px 47px');
+    }
+  },
+  {
+    name: 'jump-kick',
+    word: '🦘 MERDE!',
+    bubble: '🦘 JUMP KICK!',
+    animate() {
+      setAnim('fig-full', 'jump-up 1s ease-in-out forwards', '50px 110px');
+      setAnim('leg-R', 'jump-leg 1s ease-in-out forwards', '57px 100px');
+    }
+  },
+  {
+    name: 'double-flex',
+    word: '💪 MUSCLES!',
+    bubble: '💪 FEEL THE POWER!',
+    animate() {
+      setAnim('arm-L', 'flex-arm-left 0.5s ease-out forwards', '37px 47px');
+      setAnim('arm-R', 'flex-arm-right 0.5s ease-out forwards', '63px 47px');
+    }
+  },
+  {
+    name: 'punch',
+    word: '💥 BOOM!',
+    bubble: '💥 DIRECT HIT!',
+    animate() {
+      setAnim('arm-R', 'punch-right 0.5s ease-out forwards', '63px 47px');
+    }
+  },
+  {
+    name: 'double-punch',
+    word: '👊 DOUBLE BOOM!',
+    bubble: '👊 DOUBLE TROUBLE!',
+    animate() {
+      setAnim('arm-L', 'dpunch-left 0.4s ease-out forwards', '37px 47px');
+      setAnim('arm-R', 'dpunch-right 0.4s ease-out forwards', '63px 47px');
+    }
+  },
+  {
+    name: 'crane',
+    word: '🦅 AWARENESS!',
+    bubble: '🦅 THE CRANE!',
+    animate() {
+      setAnim('leg-L', 'crane-leg 0.7s ease-out forwards', '43px 100px');
+      setAnim('arm-L', 'crane-arms 0.5s ease-out forwards', '37px 47px');
+      setAnim('arm-R', 'crane-arms-r 0.5s ease-out forwards', '63px 47px');
+    }
+  },
+  {
+    name: 'victory',
+    word: '🏆 BELGIQUE!',
+    bubble: '🎉 VICTORY DANCE!',
+    animate() {
+      setAnim('fig-full', 'victory-whole 1s ease-in-out forwards', '50px 110px');
+      setAnim('arm-L', 'flex-arm-left 0.4s ease-out forwards', '37px 47px');
+      setAnim('arm-R', 'flex-arm-right 0.4s ease-out forwards', '63px 47px');
+    }
+  },
+  {
+    name: 'moonwalk',
+    word: '🕺 MOON SPLITS!',
+    bubble: '🕺 MOONWALK!',
+    animate() {
+      setAnim('fig-full', 'moonwalk 1.2s ease-in-out forwards', '50px 110px');
+    }
+  },
+  {
+    name: 'wobble',
+    word: '😅 BELGIQUE...',
+    bubble: '😅 TOO MANY WAFFLES',
+    animate() {
+      setAnim('fig-full', 'wobble 1s ease-in-out forwards', '50px 110px');
+    }
+  },
+  {
+    name: 'side-kick',
+    word: '💢 SIDE KICK!',
+    bubble: '💢 FROM THE SIDE!',
+    animate() {
+      setAnim('leg-L', 'side-kick 0.7s ease-out forwards', '43px 100px');
+    }
+  },
+  {
+    name: 'back-kick',
+    word: '🔄 BACK KICK!',
+    bubble: '🔄 SURPRISE!',
+    animate() {
+      setAnim('leg-L', 'back-kick-leg 0.7s ease-out forwards', '43px 100px');
+    }
+  },
+  {
+    name: 'finger-wag',
+    word: '☝️ NON NON NON!',
+    bubble: '☝️ NON NON NON!',
+    animate() {
+      setAnim('arm-R', 'finger-wag-arm 0.8s ease-in-out forwards');
+    }
+  },
+  {
+    name: 'kickboxer-tree',
+    word: '🌳 TIMBER!!!',
+    bubble: '🌳 KICKBOXER TRAINING!',
+    holdMs: 6800,
+    animate() { kickboxerSequence(); }
+  },
+  {
+    name: 'jump-kick-splits',
+    word: "🚀 IMPOSSIBLE!!",
+    bubble: '🚀 JUMP — KICK — SPLITS!',
+    holdMs: 3200,
+    animate() {
+      const t = '1.9s cubic-bezier(0.25,0.46,0.45,0.94) forwards';
+      setAnim('fig-full', `jks-figure ${t}`);
+      setAnim('leg-R',    `jks-leg-R  ${t}`);
+      setAnim('leg-L',    `jks-leg-L  ${t}`);
+      setAnim('arm-L',    `jks-arm-L  ${t}`);
+      setAnim('arm-R',    `jks-arm-R  ${t}`);
+    }
+  },
+  {
+    name: 'aerial-splits-kick',
+    word: "✈️ C'EST IMPOSSIBLE!!",
+    bubble: '✈️ BOTH LEGS — AERIAL SPLITS!',
+    holdMs: 3400,
+    animate() {
+      const t = '2.0s cubic-bezier(0.25,0.46,0.45,0.94) forwards';
+      setAnim('fig-full', `jks2-figure ${t}`);
+      setAnim('leg-R',    `jks2-leg-R  ${t}`);
+      setAnim('leg-L',    `jks2-leg-L  ${t}`);
+      setAnim('arm-L',    `jks2-arm-L  ${t}`);
+      setAnim('arm-R',    `jks2-arm-R  ${t}`);
+    }
+  },
+];
+
+// ============================================================
+//  HELPERS
+// ============================================================
+// transformOrigin param kept for compat but ignored — CSS transform-box:fill-box handles pivots
+function setAnim(id, animation) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = animation;
+}
+
+function resetAllAnims() {
+  ['fig-full','fig-body','fig-legs','arm-L','arm-R','leg-L','leg-R'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.animation = 'none';
+      el.style.transform = '';
+      el.style.transformOrigin = '';
+      void el.offsetWidth;
+      el.style.animation = '';
+    }
+  });
+  setAnim('fig-body', 'idle-breathe 2.2s ease-in-out infinite');
+  // reset tree
+  kickSequenceTimers.forEach(clearTimeout);
+  kickSequenceTimers = [];
+  const tree = document.getElementById('tree-wrap');
+  if (tree) {
+    tree.style.animation = 'none';
+    tree.style.transform = '';
+    void tree.offsetWidth;
+    tree.classList.remove('visible');
+  }
+  // remove any leaves / chips / dust
+  document.querySelectorAll('.leaf,.chip').forEach(el => el.remove());
+}
+
+// ============================================================
+//  KICKBOXER TREE SEQUENCE
+// ============================================================
+let kickSequenceTimers = [];
+
+function kickboxerSequence() {
+  kickSequenceTimers.forEach(clearTimeout);
+  kickSequenceTimers = [];
+
+  const totalMs = 5000;
+  const dur = `${totalMs / 1000}s`;
+
+  setAnim('leg-L',   `kick-5x-leg  ${dur} linear forwards`);
+  setAnim('fig-full', `kick-5x-lean ${dur} linear forwards`);
+
+  const tree = document.getElementById('tree-wrap');
+  if (tree) {
+    tree.classList.add('visible');
+    tree.style.transformOrigin = 'bottom center';
+    tree.style.animation = 'none';
+    void tree.offsetWidth;
+    tree.style.animation = `kick-5x-tree ${dur} linear forwards`;
+  }
+
+  const kicks = [
+    { pct: 0.10, leaves: 5,  chips: 2,  word: '🌳 HYA!',      bubble: '🦵 KICK 1!' },
+    { pct: 0.30, leaves: 8,  chips: 4,  word: '💥 BANG!',      bubble: '🦵 KICK 2!' },
+    { pct: 0.50, leaves: 11, chips: 6,  word: '💥 CRACK!',     bubble: '💥 KICK 3!' },
+    { pct: 0.70, leaves: 15, chips: 8,  word: '🌳 SNAP!',      bubble: '🌳 CRACK!' },
+    { pct: 0.91, leaves: 25, chips: 12, word: '🌳 TIMBER!!!',  bubble: '🌳💥 TIMBER!!!' },
+  ];
+
+  kicks.forEach((k, i) => {
+    const t = setTimeout(() => {
+      spawnLeaves(k.leaves, i + 1);
+      spawnChips(k.chips);
+      fireActionFX(k.word);
+      showBubble(k.bubble);
+      if (i === 4) {
+        const td = setTimeout(() => spawnDust(), 900);
+        kickSequenceTimers.push(td);
+      }
+    }, k.pct * totalMs);
+    kickSequenceTimers.push(t);
+  });
+}
+
+function spawnLeaves(count, intensity) {
+  const arena = document.getElementById('arena');
+  const tree  = document.getElementById('tree-wrap');
+  if (!tree || !arena) return;
+  const tRect = tree.getBoundingClientRect();
+  const aRect = arena.getBoundingClientRect();
+  const tx = tRect.left - aRect.left + tRect.width / 2;
+  const ty = tRect.top  - aRect.top  + 30;
+  const leafEmoji = ['🍃','🍂','🌿','🍀','🌱','🍃','🍂'];
+  for (let i = 0; i < count; i++) {
+    const l = document.createElement('div');
+    l.className = 'leaf';
+    l.textContent = leafEmoji[Math.floor(Math.random() * leafEmoji.length)];
+    const spread = 120 + intensity * 15;
+    const angle  = -spread + Math.random() * spread * 2;
+    const dist   = 35 + Math.random() * (60 + intensity * 8);
+    const rad    = angle * Math.PI / 180;
+    const lx = Math.round(Math.cos(rad) * dist);
+    const ly = Math.round(Math.sin(rad) * dist + 50);
+    const lr = Math.round(-300 + Math.random() * 600);
+    l.style.cssText = `
+      left:${tx + (Math.random()-0.5)*40}px;
+      top:${ty + (Math.random()-0.5)*30}px;
+      --lx:${lx}px;--ly:${ly}px;--lr:${lr}deg;
+      animation:leaf-fall ${0.5+Math.random()*1.0}s ease-out ${Math.random()*0.4}s forwards;
+      font-size:${9+Math.floor(Math.random()*8)}px;
+    `;
+    arena.appendChild(l);
+    setTimeout(() => l.remove(), 2000);
+  }
+}
+
+function spawnChips(count) {
+  const arena = document.getElementById('arena');
+  const tree  = document.getElementById('tree-wrap');
+  if (!tree || !arena) return;
+  const tRect = tree.getBoundingClientRect();
+  const aRect = arena.getBoundingClientRect();
+  const tx = tRect.left - aRect.left + 10;
+  const ty = tRect.top  - aRect.top  + tRect.height * 0.65;
+  for (let i = 0; i < count; i++) {
+    const c = document.createElement('div');
+    c.className = 'chip';
+    const cx = -15 - Math.round(Math.random() * 50);
+    const cy = -15 + Math.round(Math.random() * 40);
+    const cr = Math.round(Math.random() * 720);
+    c.style.cssText = `
+      left:${tx+(Math.random()-0.5)*12}px;
+      top:${ty+(Math.random()-0.5)*20}px;
+      --cx:${cx}px;--cy:${cy}px;--cr:${cr}deg;
+      animation:chip-fly ${0.3+Math.random()*0.4}s ease-out forwards;
+      background:${Math.random()>0.5?'#5c3a1e':'#3a6e1e'};
+      width:${3+Math.floor(Math.random()*5)}px;
+      height:${2+Math.floor(Math.random()*3)}px;
+    `;
+    arena.appendChild(c);
+    setTimeout(() => c.remove(), 800);
+  }
+}
+
+function spawnDust() {
+  const arena = document.getElementById('arena');
+  const tree  = document.getElementById('tree-wrap');
+  if (!tree || !arena) return;
+  const tRect = tree.getBoundingClientRect();
+  const aRect = arena.getBoundingClientRect();
+  const dx = tRect.left - aRect.left + tRect.height * 0.9;
+  const dy = aRect.height - 30;
+  for (let i = 0; i < 5; i++) {
+    const d = document.createElement('div');
+    d.style.cssText = `
+      position:absolute;
+      left:${dx + (Math.random()-0.5)*30}px;
+      top:${dy + (Math.random()-0.5)*10}px;
+      width:${20+Math.random()*20}px;
+      height:${20+Math.random()*20}px;
+      border-radius:50%;
+      background:rgba(180,140,80,0.35);
+      pointer-events:none;
+      z-index:30;
+      animation:dust-puff ${0.8+Math.random()*0.4}s ease-out forwards;
+    `;
+    arena.appendChild(d);
+    setTimeout(() => d.remove(), 1500);
+  }
+}
+
+// ============================================================
+//  SPEECH BUBBLE
+// ============================================================
+let bubbleTimer = null;
+function showBubble(text) {
+  clearTimeout(bubbleTimer);
+  const b = document.getElementById('speech-bubble');
+  b.textContent = text;
+  b.classList.add('show');
+  bubbleTimer = setTimeout(() => b.classList.remove('show'), 2200);
+}
+
+// ============================================================
+//  ACTION FLASH + TEXT
+// ============================================================
+function fireActionFX(word) {
+  const flash = document.getElementById('action-flash');
+  const txt   = document.getElementById('action-text');
+  flash.style.animation = 'none';
+  txt.style.animation   = 'none';
+  void flash.offsetWidth;
+  flash.style.animation = 'do-flash 0.45s ease-out forwards';
+  // Always use a random French exclamation — ignore the preset word
+  txt.textContent = ACTIVE_WORDS[Math.floor(Math.random() * ACTIVE_WORDS.length)];
+  // Randomly place left or right of centre
+  const side = Math.random() < 0.5 ? -1 : 1;
+  const offset = 28 + Math.random() * 18;
+  txt.style.left = `${50 + side * offset}%`;
+  void txt.offsetWidth;
+  txt.style.animation = 'text-burst 0.9s cubic-bezier(0.175,0.885,0.32,1.275) forwards';
+}
+
+// ============================================================
+//  TRIGGER A STANCE
+// ============================================================
+let stanceIdx = 0;
+function triggerStance(stanceObj, doSearch) {
+  resetAllAnims();
+  fireActionFX(stanceObj.word);
+  showBubble(stanceObj.bubble);
+  playStanceSound(stanceObj.name);
+  maybeSpeakWisdom();
+
+  setTimeout(() => {
+    stanceObj.animate();
+  }, 60);
+
+  const holdTime = stanceObj.holdMs || (stanceObj.name === 'splits' ? 2400 : 1800);
+  setTimeout(() => {
+    resetAllAnims();
+    if (doSearch) doSearch();
+  }, holdTime);
+}
+
+// ============================================================
+//  RANDOM IDLE ANIMATION (fires every 10-18 sec)
+// ============================================================
+const IDLE_STANCES = STANCES.filter(s =>
+  ['double-flex','crane','finger-wag','victory','wobble','side-kick','moonwalk'].includes(s.name)
+);
+
+let idleTimer = null;
+function scheduleIdle() {
+  clearTimeout(idleTimer);
+  const delay = 10000 + Math.random() * 8000;
+  idleTimer = setTimeout(() => {
+    const s = IDLE_STANCES[Math.floor(Math.random() * IDLE_STANCES.length)];
+    triggerStance(s, null);
+    scheduleIdle();
+  }, delay);
+}
+
+// Reset idle timer on user interaction
+document.addEventListener('keydown', () => scheduleIdle());
+document.addEventListener('click',   () => scheduleIdle());
+
+// Arena click — random move
+function idleClick() {
+  clearTimeout(idleTimer);
+  const s = STANCES[Math.floor(Math.random() * STANCES.length)];
+  triggerStance(s, null);
+  scheduleIdle();
+}
+
+// ============================================================
+//  SEARCH
+// ============================================================
+let currentMode = 'web';
+let searchCount = 0;
+const SEARCH_STANCES = STANCES.filter(s =>
+  ['high-kick','roundhouse','splits','jump-kick','double-punch','vertical-split','punch',
+   'kickboxer-tree','jump-kick-splits','aerial-splits-kick'].includes(s.name)
+);
+
+function setMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const ph = (TRANSLATIONS[ACTIVE_LANG] || TRANSLATIONS.en).placeholder;
+  document.getElementById('search-input').placeholder = ph[mode] || ph.web;
+  document.getElementById('jcvd-answer').style.display = (mode === 'jcvd') ? 'block' : 'none';
+}
+
+function handleKey(e) { if (e.key === 'Enter') doSearch(); }
+
+function quickSearch(q) {
+  document.getElementById('search-input').value = q;
+  doSearch();
+}
+
+function doSearch() {
+  const query = document.getElementById('search-input').value.trim();
+  if (!query) {
+    const inp = document.getElementById('search-input');
+    inp.style.borderColor = 'var(--red)';
+    setTimeout(() => { inp.style.borderColor = ''; }, 900);
+    return;
+  }
+  searchCount++;
+  const stance = SEARCH_STANCES[searchCount % SEARCH_STANCES.length];
+  clearTimeout(idleTimer);
+
+  triggerStance(stance, () => {
+    if (currentMode === 'jcvd') {
+      showJCVDAnswer(query);
+    } else {
+      showResults(query);
+    }
+    scheduleIdle();
+  });
+}
+
+// ============================================================
+//  JCVD AI ANSWER
+// ============================================================
+function getResponses() {
+  return (TRANSLATIONS[ACTIVE_LANG] || TRANSLATIONS.en).responses;
+}
+
+function showJCVDAnswer(query) {
+  const lq = query.toLowerCase();
+  const R = getResponses();
+  let pool = R.default;
+  if (lq.includes('split'))                           pool = [...R.splits, ...pool];
+  if (lq.includes('fight')||lq.includes('kick'))      pool = [...R.fight, ...pool];
+  if (lq.includes('belgium')||lq.includes('brussels'))pool = [...R.belgium, ...pool];
+  const r = pool[Math.floor(Math.random() * pool.length)];
+  const el = document.getElementById('jcvd-answer-text');
+  el.style.opacity = '0';
+  setTimeout(() => {
+    el.textContent = r;
+    el.style.transition = 'opacity 0.4s';
+    el.style.opacity = '1';
+    document.getElementById('jcvd-answer-source').textContent = `JCVD AI — jcvdai.com — Query processed with Belgian precision — "${query}"`;
+  }, 100);
+  document.getElementById('jcvd-answer').style.display = 'block';
+  document.getElementById('jcvd-answer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ============================================================
+//  RESULTS OVERLAY
+// ============================================================
+const FAKE_RESULTS = (q) => {
+  const lq = q.toLowerCase();
+  const isJCVD = lq.includes('van damme')||lq.includes('jcvd')||lq.includes('jean claude');
+  if (isJCVD) return [
+    { url: 'en.wikipedia.org/wiki/Jean-Claude_Van_Damme', title: 'Jean-Claude Van Damme — Wikipedia', snippet: `Jean-Claude Camille François Van Varenberg (born 18 October 1960), known as <span class="hl">Jean-Claude Van Damme</span> or JCVD, is a Belgian actor, martial artist, and filmmaker known for his action roles and signature splits.` },
+    { url: 'www.imdb.com/name/nm0000241/', title: 'Jean-Claude Van Damme — IMDB', snippet: `Complete filmography and biography. 57+ acting credits. Known for: <span class="hl">Bloodsport</span> (1988), Timecop (1994), Universal Soldier (1992). Born in Brussels, Belgium.`, badge:'IMDB' },
+    { url: 'youtube.com/watch?v=M7FIvfx5J10', title: 'Volvo Trucks — The Epic Split (feat. Van Damme)', snippet: `The most viewed truck advertisement of all time. Van Damme performs the <span class="hl">splits across two moving Volvo trucks</span> at sunset while Enya plays. 88 million views. A masterpiece.`, badge:'VIRAL' },
+    { url: 'reddit.com/r/movies/jcvd', title: 'r/movies — Why JCVD is underrated', snippet: `Thread with 14k upvotes. Top comment: "The man is a genuine martial artist AND actor. Watch JCVD (2008) — it changed my life." 847 awards.`, badge:'REDDIT' },
+  ];
+  return [
+    { url: `en.wikipedia.org/wiki/${q.replace(/ /g,'_')}`, title: `${q} — Wikipedia`, snippet: `${q} is a topic of great importance. Jean-Claude Van Damme has been known to have opinions on this subject, usually formulated while doing the splits.` },
+    { url: `youtube.com/results?q=${encodeURIComponent(q)}`, title: `${q} — Top Videos`, snippet: `Watch the best videos about ${q}. Top result has 4.1M views. Comment section is 30% people who were sent here from the JCVD Volvo split ad.` },
+    { url: `reddit.com/search?q=${encodeURIComponent(q)}`, title: `${q} — Reddit Discussions`, snippet: `Thousands of threads about ${q}. Most upvoted comment: "Honestly this reminds me of the Van Damme splits." Second most upvoted: "Everything reminds you of the Van Damme splits." "Because it is perfect."`, badge:'REDDIT' },
+    { url: `en.wikipedia.org/wiki/Jean-Claude_Van_Damme`, title: `Jean-Claude Van Damme — Also, have you considered JCVD?`, snippet: `While searching for <span class="hl">${q}</span>, our AI noticed you haven't searched for Jean-Claude Van Damme recently. This feels like an oversight. He is very good.`, badge:'JCVD AI' },
+  ];
+};
+
+// ============================================================
+//  EDGE FIGURE ANIMATIONS
+// ============================================================
+let _edgeTimer = null;
+const EDGE_MOVES = [
+  { leg:'eL-leg', anim:'ef-kick-fwd',  dur:900 },
+  { arm:'eL-arm', anim:'ef-punch-fwd', dur:700 },
+  { leg:'eR-leg', anim:'ef-kick-fwd',  dur:900 },
+  { arm:'eR-arm', anim:'ef-punch-fwd', dur:700 },
+];
+function fireEdgeMove() {
+  const move = EDGE_MOVES[Math.floor(Math.random()*EDGE_MOVES.length)];
+  const id = move.leg || move.arm;
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.animation = `${move.anim} ${move.dur}ms ease forwards`;
+  if (soundEnabled) { sndWhoosh(0.22); setTimeout(()=>sndThud(0.28), move.dur*0.55|0); }
+  setTimeout(() => { el.style.animation = ''; }, move.dur + 100);
+}
+function startEdgeTimer() {
+  stopEdgeTimer();
+  fireEdgeMove();
+  _edgeTimer = setInterval(() => {
+    if (document.getElementById('results-overlay').style.display !== 'none') fireEdgeMove();
+    else stopEdgeTimer();
+  }, 6000 + Math.random()*8000);
+}
+function stopEdgeTimer() {
+  if (_edgeTimer) { clearInterval(_edgeTimer); _edgeTimer = null; }
+}
+
+// ============================================================
+//  PEOPLE ALSO ASK
+// ============================================================
+const PAA_ITEMS = (q) => [
+  { q: `Did Jean-Claude Van Damme actually do the splits between two trucks?`,
+    a: `Yes. In 2013, JCVD performed a live splits between two moving Volvo trucks at sunrise while Enya played. It remains the most viewed truck advertisement in history. Scientists are still studying how.` },
+  { q: `Is "${q}" related to Jean-Claude Van Damme?`,
+    a: `Our AI has determined that everything is, at some level, related to Jean-Claude Van Damme. "${q}" is no exception. The connection becomes clear once you do the splits.` },
+  { q: `What is Jean-Claude Van Damme's greatest achievement?`,
+    a: `Difficult to say. Candidates include: the splits, the Volvo truck splits, the splits in Bloodsport, his philosophical period (2012–present), and the waffles. Most experts say the splits.` },
+  { q: `Can a normal person do the splits?`,
+    a: `JCVD says: "Everyone can do the splits. The question is whether your hamstrings believe in themselves. Mine do. They have their own belief system. We do not always agree but we respect each other."` },
+];
+function buildPAA(query) {
+  const items = PAA_ITEMS(query);
+  return `<div class="paa-title">People also ask</div>` +
+    items.map((item, i) => `
+      <div class="paa-item" id="paa-${i}">
+        <div class="paa-q" onclick="togglePAA(${i})">
+          <span>${item.q}</span>
+          <span class="paa-chevron">▼</span>
+        </div>
+        <div class="paa-answer">${item.a}</div>
+      </div>`).join('');
+}
+function togglePAA(i) {
+  const el = document.getElementById('paa-'+i);
+  if (el) el.classList.toggle('open');
+}
+
+function showResults(query) {
+  const overlay = document.getElementById('results-overlay');
+  document.getElementById('results-input').value = query;
+
+  const count = (Math.floor(Math.random()*850)+150).toLocaleString()+','+Math.floor(Math.random()*900+100);
+  const secs  = (Math.random()*0.4+0.18).toFixed(2);
+  document.getElementById('res-count-text').innerHTML =
+    `About ${count} results (${secs} seconds — faster than JCVD's right leg)`;
+
+  const gUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+  document.getElementById('google-link').href = gUrl;
+  document.getElementById('google-link-answer').href = gUrl;
+  const ti = document.getElementById('tab-images');
+  const tv = document.getElementById('tab-videos');
+  const tn = document.getElementById('tab-news');
+  if (ti) ti.href = `https://www.google.com/search?q=${encodeURIComponent(query)}&tbm=isch`;
+  if (tv) tv.href = `https://www.google.com/search?q=${encodeURIComponent(query)}&tbm=vid`;
+  if (tn) tn.href = `https://www.google.com/search?q=${encodeURIComponent(query)}&tbm=nws`;
+
+  const lq = query.toLowerCase();
+  const R = getResponses();
+  let pool = R.default;
+  if (lq.includes('split'))                            pool = [...R.splits, ...pool];
+  if (lq.includes('fight')||lq.includes('kick'))       pool = [...R.fight, ...pool];
+  if (lq.includes('belgium')||lq.includes('brussels')) pool = [...R.belgium, ...pool];
+  document.getElementById('ai-answer-text').textContent = pool[Math.floor(Math.random()*pool.length)];
+
+  document.getElementById('results-list').innerHTML = FAKE_RESULTS(query).map(r => {
+    const domain = r.url.split('/')[0];
+    return `<div class="result-item">
+      <div class="result-breadcrumb">
+        <div class="result-favicon">⚡</div>
+        <span class="result-url">${domain} › ${r.url.slice(domain.length+1)||'home'}</span>
+      </div>
+      <div class="result-title" onclick="window.open('https://${r.url}','_blank')">${r.title}${r.badge?`<span class="result-badge">${r.badge}</span>`:''}</div>
+      <div class="result-snippet"><span class="result-date">${randomDate()} —</span>${r.snippet}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('paa-section').innerHTML = buildPAA(query);
+
+  overlay.style.display = 'flex';
+  overlay.style.opacity = '0';
+  requestAnimationFrame(() => {
+    overlay.style.transition = 'opacity 0.25s';
+    overlay.style.opacity = '1';
+    overlay.scrollTop = 0;
+  });
+  startEdgeTimer();
+}
+
+function randomDate() {
+  const d = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${d[Math.floor(Math.random()*12)]} ${Math.floor(Math.random()*27)+1}, ${2023+Math.floor(Math.random()*3)}`;
+}
+
+function closeResults() {
+  const overlay = document.getElementById('results-overlay');
+  overlay.style.opacity = '0';
+  setTimeout(() => { overlay.style.display = 'none'; }, 250);
+  stopEdgeTimer();
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeResults(); closeFilmPopup(); }
+});
+
+// ============================================================
+//  SOUNDS SYSTEM (Web Audio API + Speech Synthesis)
+// ============================================================
+let _audioCtx = null;
+function getAudioCtx() {
+  if (!_audioCtx) _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (_audioCtx.state === 'suspended') _audioCtx.resume();
+  return _audioCtx;
+}
+function sndWhoosh(vol) {
+  vol = vol || 0.32;
+  try {
+    const ctx = getAudioCtx(), t = ctx.currentTime, dur = 0.26;
+    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate*dur), ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i=0; i<d.length; i++) d[i] = (Math.random()*2-1)*(1-i/d.length);
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const filt = ctx.createBiquadFilter(); filt.type='bandpass'; filt.Q.value=0.9;
+    filt.frequency.setValueAtTime(2000,t); filt.frequency.exponentialRampToValueAtTime(280,t+dur);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(vol,t); gain.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    src.connect(filt); filt.connect(gain); gain.connect(ctx.destination);
+    src.start();
+  } catch(e) {}
+}
+function sndThud(vol) {
+  vol = vol || 0.55;
+  try {
+    const ctx = getAudioCtx(), t = ctx.currentTime;
+    const osc = ctx.createOscillator(); osc.type='sine';
+    osc.frequency.setValueAtTime(110,t); osc.frequency.exponentialRampToValueAtTime(32,t+0.18);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(vol,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.22);
+    const nbuf = ctx.createBuffer(1,Math.floor(ctx.sampleRate*0.07),ctx.sampleRate);
+    const nd = nbuf.getChannelData(0);
+    for (let i=0;i<nd.length;i++) nd[i]=(Math.random()*2-1)*Math.exp(-i/(nd.length*0.25));
+    const ns = ctx.createBufferSource(); ns.buffer=nbuf;
+    const ng = ctx.createGain(); ng.gain.value=0.2;
+    osc.connect(gain); gain.connect(ctx.destination);
+    ns.connect(ng); ng.connect(ctx.destination);
+    osc.start(t); osc.stop(t+0.25); ns.start(t);
+  } catch(e) {}
+}
+function sndGrunt(type) {
+  try {
+    const ctx = getAudioCtx(), t = ctx.currentTime;
+    const osc = ctx.createOscillator(); osc.type='sawtooth';
+    const filt = ctx.createBiquadFilter(); filt.type='bandpass'; filt.Q.value=2.2;
+    const gain = ctx.createGain();
+    let dur = 0.35;
+    if (type==='kiai') {
+      osc.frequency.setValueAtTime(360,t); osc.frequency.exponentialRampToValueAtTime(180,t+0.18);
+      filt.frequency.setValueAtTime(1300,t); filt.frequency.exponentialRampToValueAtTime(650,t+0.18);
+      gain.gain.setValueAtTime(0,t); gain.gain.linearRampToValueAtTime(0.28,t+0.02); gain.gain.exponentialRampToValueAtTime(0.001,t+0.22);
+      dur=0.25;
+    } else if (type==='high') {
+      osc.frequency.setValueAtTime(290,t); osc.frequency.exponentialRampToValueAtTime(160,t+0.2);
+      filt.frequency.value=950;
+      gain.gain.setValueAtTime(0,t); gain.gain.linearRampToValueAtTime(0.24,t+0.03); gain.gain.exponentialRampToValueAtTime(0.001,t+0.28);
+    } else if (type==='effort') {
+      osc.frequency.setValueAtTime(155,t); osc.frequency.linearRampToValueAtTime(110,t+0.45);
+      filt.frequency.value=580; filt.Q.value=1.4;
+      gain.gain.setValueAtTime(0,t); gain.gain.linearRampToValueAtTime(0.2,t+0.05); gain.gain.linearRampToValueAtTime(0.16,t+0.35); gain.gain.exponentialRampToValueAtTime(0.001,t+0.52);
+      dur=0.55;
+    } else if (type==='low') {
+      osc.frequency.setValueAtTime(135,t); osc.frequency.exponentialRampToValueAtTime(75,t+0.25);
+      filt.frequency.value=620;
+      gain.gain.setValueAtTime(0,t); gain.gain.linearRampToValueAtTime(0.26,t+0.04); gain.gain.exponentialRampToValueAtTime(0.001,t+0.32);
+    } else {
+      osc.frequency.setValueAtTime(200,t); osc.frequency.exponentialRampToValueAtTime(105,t+0.22);
+      filt.frequency.value=720;
+      gain.gain.setValueAtTime(0,t); gain.gain.linearRampToValueAtTime(0.25,t+0.03); gain.gain.exponentialRampToValueAtTime(0.001,t+0.3);
+    }
+    osc.connect(filt); filt.connect(gain); gain.connect(ctx.destination);
+    osc.start(t); osc.stop(t+dur+0.05);
+  } catch(e) {}
+}
+const SOUND_MAP = {
+  'high-kick':          ()=>{ sndGrunt('kiai'); setTimeout(()=>sndWhoosh(0.38),80); setTimeout(()=>sndThud(0.48),380); },
+  'roundhouse':         ()=>{ sndWhoosh(0.4); setTimeout(()=>sndGrunt('high'),120); setTimeout(()=>sndThud(0.42),520); },
+  'jump-kick':          ()=>{ sndGrunt('mid'); setTimeout(()=>sndWhoosh(0.42),160); setTimeout(()=>sndThud(0.48),560); },
+  'jump-kick-splits':   ()=>{ sndGrunt('kiai'); setTimeout(()=>sndWhoosh(0.48),100); setTimeout(()=>sndThud(0.52),500); },
+  'aerial-splits-kick': ()=>{ sndGrunt('kiai'); setTimeout(()=>sndWhoosh(0.38),90); setTimeout(()=>sndThud(0.38),440); },
+  'side-kick':          ()=>{ sndGrunt('mid'); setTimeout(()=>sndWhoosh(0.32),110); setTimeout(()=>sndThud(0.38),410); },
+  'kickboxer-tree':     ()=>{ sndGrunt('low'); setTimeout(()=>sndWhoosh(0.3),210); },
+  'punch':              ()=>{ sndGrunt('high'); setTimeout(()=>sndWhoosh(0.22),50); setTimeout(()=>sndThud(0.42),270); },
+  'double-punch':       ()=>{ sndGrunt('mid'); setTimeout(()=>sndWhoosh(0.28),45); setTimeout(()=>sndThud(0.38),230); setTimeout(()=>sndThud(0.32),370); },
+  'splits':             ()=>{ sndGrunt('effort'); },
+  'vertical-split':     ()=>{ sndGrunt('effort'); },
+  'double-flex':        ()=>{ if(Math.random()<0.55) sndGrunt('low'); },
+  'victory':            ()=>{ if(Math.random()<0.65) sndGrunt('high'); },
+  'crane':              ()=>{ if(Math.random()<0.45) sndGrunt('mid'); },
+};
+// ============================================================
+//  SOUND TOGGLE
+// ============================================================
+let soundEnabled = false;
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('sound-toggle');
+  if (btn) {
+    btn.textContent = soundEnabled ? '🔊 Sound' : '🔇 Sound';
+    btn.classList.toggle('on', soundEnabled);
+  }
+}
+
+function playStanceSound(name) {
+  if (!soundEnabled) return;
+  if (Math.random() > 0.32) return;
+  const fn = SOUND_MAP[name];
+  if (fn) fn(); else if (Math.random()<0.18) sndGrunt('mid');
+}
+
+const SPOKEN_WISDOM = [
+  "The splits are both the map and the territory.",
+  "I have three hearts. Science does not know about the third one.",
+  "Failure is just success that has not done enough splits yet.",
+  "Life is short. The splits are long. I choose long.",
+  "Einstein could not do the splits. You decide who was right.",
+  "My awareness is aware of itself.",
+  "Know your hamstrings.",
+  "Waffles.",
+  "Every day I wake up and do the splits. The tourists are confused but also inspired.",
+  "The roundhouse kick is the question mark of martial arts.",
+  "Belgium gave the world waffles, chocolate, and Jean-Claude Van Damme. In that order.",
+  "My muscles have muscles.",
+  "Sun Tzu did not have my hamstrings. This is why he only wrote one book.",
+  "I am not perfect. But I am aware of it.",
+];
+let _speechCooldown = false;
+function speakRandom() {
+  if (!soundEnabled || !window.speechSynthesis || _speechCooldown) return;
+  _speechCooldown = true;
+  setTimeout(()=>{ _speechCooldown=false; }, 30000);
+  const q = SPOKEN_WISDOM[Math.floor(Math.random()*SPOKEN_WISDOM.length)];
+  const utt = new SpeechSynthesisUtterance(q);
+  utt.rate=0.82; utt.pitch=0.88; utt.volume=0.45;
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v=>/mark/i.test(v.name))
+    || voices.find(v=>v.lang.startsWith('en')&&/male|david|alex|daniel|james/i.test(v.name));
+  if (preferred) utt.voice = preferred;
+  window.speechSynthesis.speak(utt);
+}
+function scheduleSpeech() {
+  setTimeout(()=>{ speakRandom(); scheduleSpeech(); }, 180000+Math.random()*300000);
+}
+function maybeSpeakWisdom() { if (Math.random()<0.015) speakRandom(); }
+
+// ============================================================
+//  CHARACTER CUSTOMISER
+// ============================================================
+const SKIN_TONES = [
+  { sw:'#fde0b0', grad:['#fde8c8','#f5c99a'], stroke:'#d4b07a' },
+  { sw:'#d4956a', grad:['#f4c17a','#d4956a'], stroke:'#c8833e' },
+  { sw:'#b07040', grad:['#d4956a','#b06030'], stroke:'#8a5020' },
+  { sw:'#8b5e3c', grad:['#a06030','#7a4020'], stroke:'#5a3010' },
+  { sw:'#6b3e26', grad:['#6b3e26','#4a2810'], stroke:'#3a2010' },
+  { sw:'#3d2210', grad:['#4a2810','#2e1808'], stroke:'#2e1808' },
+];
+const HAIR_STYLES_DEF = ['Short','Mullet','Afro','Bald'];
+const HAIR_COLORS_DEF = [{sw:'#3a2510'},{sw:'#111111'},{sw:'#c8a010'},{sw:'#999999'},{sw:'#eeeeee'},{sw:'#8b1a0a'}];
+const SHORTS_DEF = [
+  { sw:'#CC0000', stops:['#990000','#CC0000','#990000'], line:'#770000' },
+  { sw:'#FFD700', stops:['#b8860b','#FFD700','#b8860b'], line:'#a07800' },
+  { sw:'#222222', stops:['#111111','#333333','#111111'], line:'#000000' },
+  { sw:'#0055cc', stops:['#003399','#0055cc','#003399'], line:'#002266' },
+  { sw:'#cccccc', stops:['#aaaaaa','#dddddd','#aaaaaa'], line:'#888888' },
+  { sw:'#4a7a3a', stops:['#2a5a1a','#4a7a3a','#2a5a1a'], line:'#1a4a0a' },
+];
+let cust = Object.assign({skin:1,hairStyle:0,hairColor:0,shorts:0},
+  (()=>{ try{ return JSON.parse(localStorage.getItem('jcvd_cust')); }catch(e){} return {}; })() || {}
+);
+function applyCust() {
+  const sk = SKIN_TONES[cust.skin];
+  const sg = document.getElementById('skinGrad');
+  if (sg) { sg.children[0].style.stopColor=sk.grad[0]; sg.children[1].style.stopColor=sk.grad[1]; }
+  ['head','ear-L','ear-R'].forEach(id=>{ const el=document.getElementById(id); if(el) el.setAttribute('stroke',sk.stroke); });
+  const hc = HAIR_COLORS_DEF[cust.hairColor].sw;
+  const hs = HAIR_STYLES_DEF[cust.hairStyle||0].toLowerCase();
+  ['hair-base','hair-mullet','hair-afro'].forEach(id=>{ const el=document.getElementById(id); if(el) el.setAttribute('display','none'); });
+  if (hs!=='bald') { const b=document.getElementById('hair-base'); if(b){b.removeAttribute('display');b.setAttribute('fill',hc);} }
+  if (hs==='mullet') { const m=document.getElementById('hair-mullet'); if(m){m.removeAttribute('display');m.setAttribute('fill',hc);} }
+  if (hs==='afro')   { const a=document.getElementById('hair-afro');   if(a){a.removeAttribute('display');a.setAttribute('fill',hc);} }
+  const sh = SHORTS_DEF[cust.shorts];
+  const shg = document.getElementById('shortGrad');
+  if (shg) { shg.children[0].style.stopColor=sh.stops[0]; shg.children[1].style.stopColor=sh.stops[1]; shg.children[2].style.stopColor=sh.stops[2]; }
+  const sl = document.getElementById('shorts-line');
+  if (sl) sl.setAttribute('stroke',sh.line);
+  try { localStorage.setItem('jcvd_cust',JSON.stringify(cust)); } catch(e){}
+  renderCustUI();
+}
+function renderCustUI() {
+  const skinEl = document.getElementById('cust-skin');
+  if (skinEl) skinEl.innerHTML = SKIN_TONES.map((t,i)=>
+    `<div class="cust-swatch${i===cust.skin?' cust-active':''}" style="background:${t.sw}" onclick="cust.skin=${i};applyCust()" title="Skin ${i+1}"></div>`).join('');
+  const hsEl = document.getElementById('cust-hairstyle');
+  if (hsEl) hsEl.innerHTML = HAIR_STYLES_DEF.map((s,i)=>
+    `<div class="cust-tag${i===(cust.hairStyle||0)?' cust-active':''}" onclick="cust.hairStyle=${i};applyCust()">${s}</div>`).join('');
+  const hcEl = document.getElementById('cust-haircolor');
+  if (hcEl) hcEl.innerHTML = HAIR_COLORS_DEF.map((c,i)=>
+    `<div class="cust-swatch${i===cust.hairColor?' cust-active':''}" style="background:${c.sw};border:2px solid ${i===cust.hairColor?'#FFD700':'#333'}" onclick="cust.hairColor=${i};applyCust()"></div>`).join('');
+  const shEl = document.getElementById('cust-shorts');
+  if (shEl) shEl.innerHTML = SHORTS_DEF.map((s,i)=>
+    `<div class="cust-swatch${i===cust.shorts?' cust-active':''}" style="background:${s.sw}" onclick="cust.shorts=${i};applyCust()"></div>`).join('');
+}
+function toggleCustPanel() {
+  const p = document.getElementById('cust-panel');
+  if (!p) return;
+  const open = p.style.display !== 'none';
+  p.style.display = open ? 'none' : 'block';
+  if (!open) renderCustUI();
+}
+
+// ============================================================
+//  BUILD UI
+// ============================================================
+function buildParticles() {
+  const c = document.getElementById('particles');
+  for (let i = 0; i < 35; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${-Math.random()*15}s;width:${1+Math.random()*3}px;height:${1+Math.random()*3}px;`;
+    c.appendChild(p);
+  }
+}
+
+function buildTicker() {
+  const t = document.getElementById('ticker');
+  const all = [...QUOTES, ...QUOTES];
+  t.innerHTML = all.map(q => `<span class="ticker-quote">"${q.text}" — <span>${q.attr}</span></span>`).join('');
+}
+
+function buildFilmGrid() {
+  document.getElementById('film-grid').innerHTML = FILMS.map((f, i) =>
+    `<div class="film-card" onclick="showFilmLinks(${i})">
+      <span class="film-emoji">${f.emoji}</span>
+      <div class="film-title">${f.title}</div>
+      <div class="film-year">${f.year}</div>
+    </div>`
+  ).join('');
+}
+
+function showFilmLinks(i) {
+  const f = FILMS[i];
+  document.getElementById('fp-emoji').textContent = f.emoji;
+  document.getElementById('fp-title').textContent = f.title;
+  document.getElementById('fp-year').textContent = f.year;
+  const links = [];
+  links.push(`<a class="film-popup-link wiki" href="${f.wiki}" target="_blank" rel="noopener">📖 Wikipedia</a>`);
+  links.push(`<a class="film-popup-link yt" href="${f.yt}" target="_blank" rel="noopener">▶ YouTube</a>`);
+  document.getElementById('fp-links').innerHTML = links.join('');
+  document.getElementById('film-popup').classList.add('show');
+}
+
+function closeFilmPopup() {
+  document.getElementById('film-popup').classList.remove('show');
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+window.onload = function() {
+  // Hide loader
+  setTimeout(() => {
+    const lo = document.getElementById('loading-overlay');
+    lo.style.opacity = '0';
+    setTimeout(() => lo.style.display = 'none', 600);
+  }, 1800);
+
+  // Auto-detect or restore language
+  try {
+    const saved = localStorage.getItem('jcvd-lang');
+    const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    const navCode = nav.startsWith('fr') ? 'fr'
+                  : nav.startsWith('es') ? 'es'
+                  : nav.startsWith('pt') ? 'pt'
+                  : nav.startsWith('de') ? 'de'
+                  : nav.startsWith('it') ? 'it'
+                  : nav.startsWith('nl') ? 'nl'
+                  : nav.startsWith('ru') ? 'ru'
+                  : nav.startsWith('ja') ? 'ja'
+                  : nav.startsWith('th') ? 'th'
+                  : 'en';
+    const lang = saved || navCode;
+    if (lang !== 'en') setLanguage(lang);
+  } catch(e) {}
+
+  buildParticles();
+  buildTicker();
+  buildFilmGrid();
+  applyCust();
+  scheduleSpeech();
+
+  // Start idle breathing
+  setTimeout(() => {
+    resetAllAnims(); // sets idle-breathe
+    scheduleIdle();  // kick off random moves
+  }, 2200);
+};
+</script>
+
+</body>
+</html>

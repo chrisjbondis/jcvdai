@@ -1,0 +1,17 @@
+# SSH keys — never commit these
+*.key
+*.pem
+
+# Backup files
+*.backup-*.html
+*.bak
+
+# Nginx config (server-side, not source)
+*-nginx.conf
+
+# Deploy docs (local reference only)
+DEPLOY.md
+
+# System
+.DS_Store
+Thumbs.db
